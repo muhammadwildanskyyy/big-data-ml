@@ -14,11 +14,17 @@ Implementasi end-to-end pemrosesan Big Data untuk analisis dan prediksi klasifik
    ```
 2. Seluruh parameter pipeline (rentang tanggal, batas fisik sensor, ambang batas PM2.5 `35.4 µg/m³`, fitur lag, split kronologis 80/20, dan skala benchmark) terpusat pada `config/settings.yaml`.
 
-## Cara Menjalankan
+## Cara Menjalankan (via `Makefile` & `uv`)
 
-### 1. Jalankan Cluster Docker (HDFS + Spark + MongoDB)
+Lihat seluruh target yang tersedia:
 ```bash
-docker compose up -d --build
+make help
+```
+
+### 1. Setup Environment Python Lokal (`uv`) & Cluster Docker
+```bash
+make sync
+make up-build
 ```
 Antarmuka Web UI yang tersedia untuk dokumentasi/screenshot:
 - **HDFS NameNode UI:** `http://localhost:9870`
@@ -26,26 +32,26 @@ Antarmuka Web UI yang tersedia untuk dokumentasi/screenshot:
 - **Spark Worker UI:** `http://localhost:8081`
 
 ### 2. Tarik Data Asli Indonesia dari OpenAQ API v3 (>50.000 baris mentah)
-Jalankan dari dalam container `spark-master` (agar tidak perlu instalasi dependensi Python di host):
 ```bash
-docker exec spark-master python3 -m src.ingestion.fetch_indonesia
+make ingest
 ```
+*(Atau `make ingest-docker` untuk menjalankan dari dalam container `spark-master`).*
 Output mentah tersimpan di `data/raw/openaq_indonesia_hourly.jsonl` beserta dokumentasi sumber & lisensi di `data/raw/ingestion_metadata.json`.
 
 ### 3. Jalankan Seluruh Pipeline End-to-End (HDFS → Spark → MLlib → Benchmark → MongoDB)
 ```bash
-bash scripts/run_pipeline.sh
+make pipeline
 ```
 
 Atau jalankan per tahap jika ingin mengambil tangkapan layar terpisah untuk artikel ilmiah:
 ```bash
-bash scripts/setup_hdfs.sh
-docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/app/src/storage/hdfs_manager.py
-docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/app/src/processing/preprocess.py
-docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/app/src/analytics/exploratory.py
-docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/app/src/ml/train_linear_svc.py
-docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/app/src/benchmark/scale_experiment.py
-docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/app/src/nosql/mongo_sink.py
+make hdfs
+make verify-hdfs
+make preprocess
+make analytics
+make ml
+make benchmark
+make nosql
 ```
 
 ## Artefak Audit untuk Artikel Ilmiah (`outputs/`)
