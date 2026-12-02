@@ -5,8 +5,9 @@ from typing import Any
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
-from src.common.config_loader import load_config, local_path, save_csv, save_json, setup_logger
+from src.common.config_loader import get_aqi_config, load_config, local_path, save_csv, save_json, setup_logger
 from src.common.spark_session import create_spark_session
+from src.processing.aqi import add_aqi_columns
 from src.storage.hdfs_manager import read_processed_from_hdfs
 
 logger = setup_logger("analytics.exploratory")
@@ -17,7 +18,10 @@ def _rows_to_dicts(df: DataFrame) -> list[dict[str, Any]]:
 
 
 def run_exploratory_analytics(spark: SparkSession, cfg: dict[str, Any]) -> dict[str, Any]:
-    df = read_processed_from_hdfs(spark, cfg).cache()
+    df = read_processed_from_hdfs(spark, cfg)
+    if not {"aqi_score", "aqi_category", "label"}.issubset(set(df.columns)):
+        df = add_aqi_columns(df, cfg, include_sub_indices=True)
+    df = df.cache()
     df.createOrReplaceTempView("air_quality_hourly")
 
     thr_primary = float(cfg["thresholds"]["pm25_unhealthy"])
@@ -193,6 +197,55 @@ def run_exploratory_analytics(spark: SparkSession, cfg: dict[str, Any]) -> dict[
         )
     save_csv(corr_rows, out_dir / "04_correlations.csv")
 
+    # 5. Distribusi 6 kategori AQI (jumlah baris & persentase)
+    aqi_cfg = get_aqi_config(cfg)
+    aqi_agg_df = spark.sql(
+        """
+        SELECT
+            CAST(label AS DOUBLE) AS label,
+            aqi_category,
+            COUNT(*) AS n_rows,
+            ROUND(AVG(aqi_score), 2) AS mean_aqi_score,
+            ROUND(AVG(pm25), 2) AS mean_pm25
+        FROM air_quality_hourly
+        WHERE aqi_category IS NOT NULL
+        GROUP BY label, aqi_category
+        ORDER BY label ASC
+        """
+    )
+    aqi_agg_map = {r["aqi_category"]: r.asDict() for r in aqi_agg_df.collect()}
+    total_aqi_rows = sum(int(v["n_rows"]) for v in aqi_agg_map.values())
+    aqi_dist_rows: list[dict[str, Any]] = []
+    for cat in aqi_cfg["categories"]:
+        name = str(cat["name"])
+        rec = aqi_agg_map.get(name)
+        n_rows = int(rec["n_rows"]) if rec else 0
+        pct_rows = round(100.0 * n_rows / total_aqi_rows, 2) if total_aqi_rows else 0.0
+        aqi_dist_rows.append(
+            {
+                "label": float(cat["label"]),
+                "aqi_category": name,
+                "aqi_range": f"{cat['aqi_low']}-{cat['aqi_high']}" if int(cat["aqi_low"]) < 301 else "301+",
+                "n_rows": n_rows,
+                "pct_rows": pct_rows,
+                "mean_aqi_score": float(rec["mean_aqi_score"]) if rec and rec["mean_aqi_score"] is not None else None,
+                "mean_pm25": float(rec["mean_pm25"]) if rec and rec["mean_pm25"] is not None else None,
+            }
+        )
+    logger.info("=== [Analisis 5] Distribusi 6 Kategori AQI (%s) ===", aqi_cfg.get("standard_name", "US EPA 2024 AQI"))
+    for row in aqi_dist_rows:
+        logger.info(
+            "  %.1f | %-10s (%-7s) | n=%6d (%6.2f%%) | mean_aqi=%s | mean_pm25=%s",
+            row["label"],
+            row["aqi_category"],
+            row["aqi_range"],
+            row["n_rows"],
+            row["pct_rows"],
+            row["mean_aqi_score"],
+            row["mean_pm25"],
+        )
+    save_csv(aqi_dist_rows, out_dir / "05_aqi_category_distribution.csv")
+
     overall_row = spark.sql(
         f"""
         SELECT
@@ -200,6 +253,7 @@ def run_exploratory_analytics(spark: SparkSession, cfg: dict[str, Any]) -> dict[
             COUNT(DISTINCT location_id) AS total_locations,
             ROUND(AVG(pm25), 2) AS overall_mean_pm25,
             ROUND(PERCENTILE_APPROX(pm25, 0.95), 2) AS overall_p95_pm25,
+            ROUND(AVG(aqi_score), 2) AS overall_mean_aqi,
             ROUND(100.0 * AVG(CASE WHEN pm25 > {thr_primary} THEN 1.0 ELSE 0.0 END), 2) AS overall_pct_exceed_epa
         FROM air_quality_hourly
         WHERE pm25 IS NOT NULL
@@ -208,7 +262,9 @@ def run_exploratory_analytics(spark: SparkSession, cfg: dict[str, Any]) -> dict[
 
     summary = {
         "thresholds": cfg["thresholds"],
+        "aqi_standard": aqi_cfg.get("standard_name", "US EPA 2024 AQI"),
         "overall_summary": overall_row,
+        "aqi_category_distribution": aqi_dist_rows,
         "location_profile": loc_profile,
         "temporal_hourly": hourly_pattern,
         "weekday_vs_weekend": daytype_pattern,

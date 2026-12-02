@@ -2,7 +2,7 @@ project:
   name: "indonesia-air-quality-bigdata"
   country_iso: "ID"
   country_name: "Indonesia"
-  target_min_rows: 60000
+  target_min_rows: 200000
 
 openaq:
   base_url: "https://api.openaq.org/v3"
@@ -55,16 +55,70 @@ thresholds:
   who_24h_guideline_pm25: 15.0
   klhk_ispu_unhealthy_pm25: 55.4
 
+aqi:
+  standard_name: "US EPA 2024 AQI (24h Rolling Average)"
+  averaging_window_hours: 24
+  max_score: 500
+  categories:
+    - label: 0.0
+      name: "Good"
+      aqi_low: 0
+      aqi_high: 50
+    - label: 1.0
+      name: "Moderate"
+      aqi_low: 51
+      aqi_high: 100
+    - label: 2.0
+      name: "Poor"
+      aqi_low: 101
+      aqi_high: 150
+    - label: 3.0
+      name: "Unhealthy"
+      aqi_low: 151
+      aqi_high: 200
+    - label: 4.0
+      name: "Severe"
+      aqi_low: 201
+      aqi_high: 300
+    - label: 5.0
+      name: "Hazardous"
+      aqi_low: 301
+      aqi_high: 500
+  pollutants:
+    pm25:
+      truncate_decimals: 1
+      # [C_low, C_high, I_low, I_high] - US EPA 2024 PM2.5 (ug/m3)
+      breakpoints:
+        - [0.0, 9.0, 0, 50]
+        - [9.1, 35.4, 51, 100]
+        - [35.5, 55.4, 101, 150]
+        - [55.5, 125.4, 151, 200]
+        - [125.5, 225.4, 201, 300]
+        - [225.5, 325.4, 301, 500]
+    pm10:
+      truncate_decimals: 0
+      # [C_low, C_high, I_low, I_high] - US EPA PM10 (ug/m3)
+      breakpoints:
+        - [0.0, 54.0, 0, 50]
+        - [55.0, 154.0, 51, 100]
+        - [155.0, 254.0, 101, 150]
+        - [255.0, 354.0, 151, 200]
+        - [355.0, 424.0, 201, 300]
+        - [425.0, 604.0, 301, 500]
+
 ml:
   target_pollutant: "pm25"
+  classification_mode: "multiclass_6_aqi"
+  num_classes: 6
   threshold: 35.4
   horizon_hours: 1
   lag_hours: [1, 2, 3, 24]
   rolling_windows_hours: [3, 6]
   train_ratio: 0.80
+  split_ratios: [0.50, 0.60, 0.70, 0.80]
   linear_svc:
     max_iter: 100
-    reg_param: 0.1
+    reg_param: 0.005
     threshold: 0.0
     standardization: false
 

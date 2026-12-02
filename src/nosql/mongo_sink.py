@@ -49,7 +49,9 @@ def write_to_mongodb_via_spark(spark: SparkSession, cfg: dict[str, Any]) -> dict
     analytics_doc = {
         "document_type": "exploratory_analytics_summary",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "aqi_standard": analytics_data.get("aqi_standard"),
         "overall_summary": analytics_data["overall_summary"],
+        "aqi_category_distribution": analytics_data.get("aqi_category_distribution", []),
         "thresholds": analytics_data["thresholds"],
         "top_locations": analytics_data["location_profile"][:10],
         "weekday_vs_weekend": analytics_data["weekday_vs_weekend"],
@@ -112,14 +114,15 @@ def verify_mongodb_read(spark: SparkSession, cfg: dict[str, Any]) -> dict[str, A
         .load()
     )
     spark_read_count = spark_read_df.count()
-    logger.info("=== [READ MongoDB->Spark] Sampel 5 Dokumen Prediksi ===")
+    logger.info("=== [READ MongoDB->Spark] Sampel 5 Dokumen Prediksi Multiclass AQI ===")
     spark_read_df.select(
         "location_name",
         "target_datetime_utc",
-        "pm25_current",
-        "pm25_actual_next_hour",
+        "aqi_score",
+        "aqi_category",
+        "label",
         "predicted_label",
-        "kategori_prediksi",
+        "predicted_aqi_category",
         "model",
     ).show(5, truncate=False)
 
@@ -133,16 +136,22 @@ def verify_mongodb_read(spark: SparkSession, cfg: dict[str, Any]) -> dict[str, A
         }
         unhealthy_samples = list(
             db[cols["model_predictions"]]
-            .find({"predicted_label": 1}, {"_id": 0})
+            .find({"predicted_label": {"$gte": 2}}, {"_id": 0})
             .sort("target_datetime_utc", -1)
             .limit(3)
         )
-        summary_doc = db[cols["analytics_summary"]].find_one({}, {"_id": 0, "overall_summary": 1, "generated_at_utc": 1})
+        summary_doc = db[cols["analytics_summary"]].find_one(
+            {},
+            {"_id": 0, "overall_summary": 1, "aqi_category_distribution": 1, "generated_at_utc": 1},
+        )
     finally:
         client.close()
 
     logger.info("[READ PyMongo] Jumlah dokumen per koleksi: %s", counts)
-    logger.info("[READ PyMongo] Contoh hasil query prediksi Tidak Sehat (predicted_label=1): %d dokumen", len(unhealthy_samples))
+    logger.info(
+        "[READ PyMongo] Contoh hasil query prediksi AQI tinggi (predicted_label>=2 / Poor..Hazardous): %d dokumen",
+        len(unhealthy_samples),
+    )
     for doc in unhealthy_samples:
         logger.info("  -> %s", json.dumps(doc, ensure_ascii=False))
 

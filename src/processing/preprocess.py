@@ -2,11 +2,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import DataFrame, SparkSession, Window
 from pyspark.sql import functions as F
 
-from src.common.config_loader import hdfs_uri, load_config, local_path, save_json, setup_logger
+from src.common.config_loader import get_aqi_config, hdfs_uri, load_config, local_path, save_json, setup_logger
 from src.common.spark_session import create_spark_session
+from src.processing.aqi import add_aqi_columns
 from src.storage.hdfs_manager import read_raw_from_hdfs
 
 logger = setup_logger("processing.preprocess")
@@ -96,10 +97,43 @@ def preprocess_dataframe(
         .withColumn("day_type", F.when(F.col("is_weekend") == 1, "Weekend").otherwise("Weekday"))
     )
 
+    # 6. Rata-rata bergerak kausal 24 jam (sesuai standar periode rata-rata US EPA 2024 PM2.5/PM10)
+    # Jendela strictly <= t: [t - (window-1) jam, t] per location_id tanpa data masa depan.
+    aqi_cfg = get_aqi_config(cfg)
+    avg_hours = int(aqi_cfg.get("averaging_window_hours", 24))
+    w_aqi = (
+        Window.partitionBy("location_id")
+        .orderBy(F.unix_timestamp("datetime_utc"))
+        .rangeBetween(-(avg_hours - 1) * 3600, 0)
+    )
+    col_overrides: dict[str, str] = {}
+    for pollutant in aqi_cfg["pollutants"]:
+        if pollutant in wide_df.columns:
+            avg_col = f"{pollutant}_24h_avg"
+            wide_df = wide_df.withColumn(avg_col, F.avg(F.col(pollutant)).over(w_aqi))
+            col_overrides[pollutant] = avg_col
+
+    # 7. Kalkulasi AQI (US EPA 2024) & pemetaan 6 kelas kualitas udara (native PySpark SQL)
+    wide_df = add_aqi_columns(wide_df, cfg, include_sub_indices=True, col_overrides=col_overrides)
+
     wide_count = wide_df.count()
     non_null_pollutants = wide_df.select(
         [F.count(F.col(p)).alias(p) for p in all_params]
     ).collect()[0]
+
+    aqi_counts_map = {
+        r["aqi_category"]: int(r["count"])
+        for r in wide_df.filter(F.col("aqi_category").isNotNull()).groupBy("aqi_category").count().collect()
+    }
+    aqi_distribution = [
+        {
+            "label": float(cat["label"]),
+            "aqi_category": str(cat["name"]),
+            "count": aqi_counts_map.get(str(cat["name"]), 0),
+        }
+        for cat in aqi_cfg["categories"]
+    ]
+    aqi_non_null_rows = sum(item["count"] for item in aqi_distribution)
 
     audit = {
         "raw_rows": raw_count,
@@ -113,6 +147,9 @@ def preprocess_dataframe(
         "clean_long_rows": after_anomaly_count,
         "wide_rows_after_pivot": wide_count,
         "wide_non_null_per_pollutant": {p: int(non_null_pollutants[p]) for p in all_params},
+        "aqi_standard": aqi_cfg.get("standard_name", "US EPA 2024 AQI"),
+        "aqi_non_null_rows": aqi_non_null_rows,
+        "aqi_category_distribution": aqi_distribution,
         "utc_offset_hours": utc_offset,
     }
     return wide_df, audit
@@ -139,6 +176,7 @@ def run_preprocessing(spark: SparkSession, cfg: dict[str, Any]) -> dict[str, Any
     logger.info("Baris bersih (long)    : %d", audit["clean_long_rows"])
     logger.info("Baris wide (pivoted)   : %d", audit["wide_rows_after_pivot"])
     logger.info("Ketersediaan polutan   : %s", audit["wide_non_null_per_pollutant"])
+    logger.info("Distribusi AQI (6 kls) : %s", {d["aqi_category"]: d["count"] for d in audit["aqi_category_distribution"]})
     logger.info("Output Parquet HDFS    : %s", out_uri)
     logger.info("Laporan audit lokal    : %s", audit_path)
     return audit

@@ -12,8 +12,8 @@ dependencies = [
     "requests>=2.31.0",
 ]
 
-[dependency-groups]
-dev = [
+[project.optional-dependencies]
+spark-local = [
     "pyspark==3.5.3",
 ]
 

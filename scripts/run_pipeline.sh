@@ -2,7 +2,7 @@
 set -euo pipefail
 export PATH="/usr/local/bin:/opt/homebrew/bin:/Applications/Docker.app/Contents/Resources/bin:${PATH}"
 
-SPARK_SUBMIT="docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077"
+SPARK_SUBMIT="docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --driver-memory 512m"
 
 echo "============================================================"
 echo " PIPELINE BIG DATA KUALITAS UDARA INDONESIA (END-TO-END)"
@@ -25,8 +25,9 @@ echo "[TAHAP 4/6] Analisis Eksploratif (4 Analisis Spark SQL / DataFrame)"
 ${SPARK_SUBMIT} /opt/app/src/analytics/exploratory.py
 
 echo ""
-echo "[TAHAP 5/6] Pelatihan & Evaluasi Spark MLlib LinearSVC (Bebas Leakage)"
+echo "[TAHAP 5/6] Pelatihan & Evaluasi Spark MLlib LinearSVC + Eksperimen Split (Bebas Leakage)"
 ${SPARK_SUBMIT} /opt/app/src/ml/train_linear_svc.py
+${SPARK_SUBMIT} /opt/app/src/ml/split_experiment.py
 
 echo ""
 echo "[TAHAP 6/6] Eksperimen Skala Data (25%, 50%, 100%) & Sinkronisasi MongoDB"

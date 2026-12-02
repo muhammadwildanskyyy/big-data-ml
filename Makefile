@@ -3,11 +3,11 @@ export PATH := /usr/local/bin:/opt/homebrew/bin:/Applications/Docker.app/Content
 
 UV := uv
 COMPOSE := docker compose
-SPARK_SUBMIT := docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077
+SPARK_SUBMIT := docker exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --driver-memory 512m
 
 .DEFAULT_GOAL := help
 
-.PHONY: help sync lock export-reqs check up up-build down ps logs ingest ingest-docker hdfs verify-hdfs preprocess analytics ml benchmark nosql pipeline all clean
+.PHONY: help sync lock export-reqs check up up-build down ps logs ingest ingest-docker hdfs verify-hdfs preprocess analytics ml split-exp benchmark nosql pipeline all clean
 
 help: ## Tampilkan daftar perintah Make yang tersedia
 	@echo "======================================================================"
@@ -22,7 +22,7 @@ lock: ## Perbarui uv.lock tanpa mengubah environment aktif
 	$(UV) lock
 
 export-reqs: ## Ekspor dependensi runtime ke requirements.txt untuk image Docker Spark
-	$(UV) export --no-dev --no-hashes --no-emit-project -o requirements.txt
+	$(UV) export --no-hashes --no-emit-project -o requirements.txt
 
 check: ## Validasi kompilasi seluruh modul Python via uv
 	$(UV) run python -m compileall -q src
@@ -62,6 +62,9 @@ analytics: ## Jalankan 4 analisis eksploratif (Spark SQL / DataFrame API)
 
 ml: ## Latih dan evaluasi Spark MLlib LinearSVC (bebas data leakage)
 	$(SPARK_SUBMIT) /opt/app/src/ml/train_linear_svc.py
+
+split-exp: ## Jalankan eksperimen perbandingan data splitting (50/50, 60/40, 70/30, 80/20)
+	$(SPARK_SUBMIT) /opt/app/src/ml/split_experiment.py
 
 benchmark: ## Jalankan eksperimen skala dataset (25%, 50%, 100%)
 	$(SPARK_SUBMIT) /opt/app/src/benchmark/scale_experiment.py

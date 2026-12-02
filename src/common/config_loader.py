@@ -55,6 +55,18 @@ def local_path(cfg: dict[str, Any], *parts: str) -> Path:
     return Path(cfg["runtime"]["project_root"]).joinpath(*parts)
 
 
+def get_aqi_config(cfg: dict[str, Any]) -> dict[str, Any]:
+    aqi_cfg = cfg.get("aqi")
+    if not isinstance(aqi_cfg, dict) or not aqi_cfg.get("categories") or not aqi_cfg.get("pollutants"):
+        raise ValueError("Konfigurasi 'aqi' (categories & pollutants) wajib tersedia di config/settings.yaml")
+    return aqi_cfg
+
+
+def get_aqi_label_map(cfg: dict[str, Any]) -> dict[int, str]:
+    aqi_cfg = get_aqi_config(cfg)
+    return {int(round(float(cat["label"]))): str(cat["name"]) for cat in aqi_cfg["categories"]}
+
+
 def setup_logger(name: str) -> logging.Logger:
     logger = logging.getLogger(name)
     if not logger.handlers:
