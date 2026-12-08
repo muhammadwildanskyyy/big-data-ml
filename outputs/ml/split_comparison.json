@@ -1,0 +1,1072 @@
+{
+  "experiment": "Chronological Train/Test Split Ratio Comparison",
+  "algorithm": "Spark MLlib OneVsRest(LinearSVC)",
+  "total_ml_rows": 45958,
+  "split_ratios": [
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "best_split_by_weighted_f1": "80/20",
+  "summary": [
+    {
+      "split_label": "50/50",
+      "train_ratio": 0.5,
+      "test_ratio": 0.5,
+      "split_cutoff_epoch": 1731250800,
+      "split_cutoff_utc": "2024-11-10T15:00:00Z",
+      "train_rows": 22931,
+      "test_rows": 23027,
+      "train_present_classes": 4,
+      "test_present_classes": 5,
+      "train_sec": 101.593,
+      "eval_sec": 7.793,
+      "accuracy": 0.9695,
+      "weighted_precision": 0.9668,
+      "weighted_recall": 0.9695,
+      "weighted_f1": 0.9681,
+      "baseline_accuracy": 0.9717,
+      "baseline_weighted_f1": 0.9717
+    },
+    {
+      "split_label": "60/40",
+      "train_ratio": 0.6,
+      "test_ratio": 0.4,
+      "split_cutoff_epoch": 1735369200,
+      "split_cutoff_utc": "2024-12-28T07:00:00Z",
+      "train_rows": 27544,
+      "test_rows": 18414,
+      "train_present_classes": 5,
+      "test_present_classes": 5,
+      "train_sec": 93.263,
+      "eval_sec": 7.964,
+      "accuracy": 0.9724,
+      "weighted_precision": 0.9724,
+      "weighted_recall": 0.9724,
+      "weighted_f1": 0.9724,
+      "baseline_accuracy": 0.9724,
+      "baseline_weighted_f1": 0.9724
+    },
+    {
+      "split_label": "70/30",
+      "train_ratio": 0.7,
+      "test_ratio": 0.3,
+      "split_cutoff_epoch": 1742335200,
+      "split_cutoff_utc": "2025-03-18T22:00:00Z",
+      "train_rows": 32147,
+      "test_rows": 13811,
+      "train_present_classes": 5,
+      "test_present_classes": 5,
+      "train_sec": 93.046,
+      "eval_sec": 9.172,
+      "accuracy": 0.9729,
+      "weighted_precision": 0.9729,
+      "weighted_recall": 0.9729,
+      "weighted_f1": 0.9729,
+      "baseline_accuracy": 0.9729,
+      "baseline_weighted_f1": 0.9729
+    },
+    {
+      "split_label": "80/20",
+      "train_ratio": 0.8,
+      "test_ratio": 0.2,
+      "split_cutoff_epoch": 1749074400,
+      "split_cutoff_utc": "2025-06-04T22:00:00Z",
+      "train_rows": 36735,
+      "test_rows": 9223,
+      "train_present_classes": 5,
+      "test_present_classes": 5,
+      "train_sec": 110.162,
+      "eval_sec": 7.148,
+      "accuracy": 0.9748,
+      "weighted_precision": 0.9748,
+      "weighted_recall": 0.9748,
+      "weighted_f1": 0.9748,
+      "baseline_accuracy": 0.9748,
+      "baseline_weighted_f1": 0.9748
+    }
+  ],
+  "detailed_runs": [
+    {
+      "split_label": "50/50",
+      "train_ratio": 0.5,
+      "test_ratio": 0.5,
+      "split_cutoff_epoch": 1731250800,
+      "split_cutoff_utc": "2024-11-10T15:00:00Z",
+      "train_rows": 22931,
+      "test_rows": 23027,
+      "train_present_classes": 4,
+      "test_present_classes": 5,
+      "train_sec": 101.593,
+      "eval_sec": 7.793,
+      "accuracy": 0.9695,
+      "weighted_precision": 0.9668,
+      "weighted_recall": 0.9695,
+      "weighted_f1": 0.9681,
+      "baseline_accuracy": 0.9717,
+      "baseline_weighted_f1": 0.9717,
+      "train_class_distribution": {
+        "total_rows": 22931,
+        "present_classes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missing_classes": [
+          4,
+          5
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "category": "Good",
+            "count": 639,
+            "pct": 2.79
+          },
+          {
+            "label": 1,
+            "category": "Moderate",
+            "count": 7379,
+            "pct": 32.18
+          },
+          {
+            "label": 2,
+            "category": "Poor",
+            "count": 7310,
+            "pct": 31.88
+          },
+          {
+            "label": 3,
+            "category": "Unhealthy",
+            "count": 7603,
+            "pct": 33.16
+          },
+          {
+            "label": 4,
+            "category": "Severe",
+            "count": 0,
+            "pct": 0.0
+          },
+          {
+            "label": 5,
+            "category": "Hazardous",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "test_class_distribution": {
+        "total_rows": 23027,
+        "present_classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missing_classes": [
+          5
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "category": "Good",
+            "count": 1038,
+            "pct": 4.51
+          },
+          {
+            "label": 1,
+            "category": "Moderate",
+            "count": 7380,
+            "pct": 32.05
+          },
+          {
+            "label": 2,
+            "category": "Poor",
+            "count": 7944,
+            "pct": 34.5
+          },
+          {
+            "label": 3,
+            "category": "Unhealthy",
+            "count": 6602,
+            "pct": 28.67
+          },
+          {
+            "label": 4,
+            "category": "Severe",
+            "count": 63,
+            "pct": 0.27
+          },
+          {
+            "label": 5,
+            "category": "Hazardous",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "per_class_metrics": [
+        {
+          "label": 0,
+          "category": "Good",
+          "support": 1038,
+          "predicted_count": 1046,
+          "present_in_test": true,
+          "precision": 0.9665,
+          "recall": 0.974,
+          "f1": 0.9702
+        },
+        {
+          "label": 1,
+          "category": "Moderate",
+          "support": 7380,
+          "predicted_count": 7370,
+          "present_in_test": true,
+          "precision": 0.9822,
+          "recall": 0.9809,
+          "f1": 0.9816
+        },
+        {
+          "label": 2,
+          "category": "Poor",
+          "support": 7944,
+          "predicted_count": 7945,
+          "present_in_test": true,
+          "precision": 0.9635,
+          "recall": 0.9636,
+          "f1": 0.9636
+        },
+        {
+          "label": 3,
+          "category": "Unhealthy",
+          "support": 6602,
+          "predicted_count": 6666,
+          "present_in_test": true,
+          "precision": 0.9629,
+          "recall": 0.9723,
+          "f1": 0.9676
+        },
+        {
+          "label": 4,
+          "category": "Severe",
+          "support": 63,
+          "predicted_count": 0,
+          "present_in_test": true,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "label": 5,
+          "category": "Hazardous",
+          "support": 0,
+          "predicted_count": 0,
+          "present_in_test": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "confusion_matrix": [
+        {
+          "actual_label": 0,
+          "actual_category": "Good",
+          "pred_0_Good": 1011,
+          "pred_1_Moderate": 27,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 1,
+          "actual_category": "Moderate",
+          "pred_0_Good": 34,
+          "pred_1_Moderate": 7239,
+          "pred_2_Poor": 107,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 2,
+          "actual_category": "Poor",
+          "pred_0_Good": 1,
+          "pred_1_Moderate": 104,
+          "pred_2_Poor": 7655,
+          "pred_3_Unhealthy": 184,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 3,
+          "actual_category": "Unhealthy",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 183,
+          "pred_3_Unhealthy": 6419,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 4,
+          "actual_category": "Severe",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 63,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 5,
+          "actual_category": "Hazardous",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        }
+      ]
+    },
+    {
+      "split_label": "60/40",
+      "train_ratio": 0.6,
+      "test_ratio": 0.4,
+      "split_cutoff_epoch": 1735369200,
+      "split_cutoff_utc": "2024-12-28T07:00:00Z",
+      "train_rows": 27544,
+      "test_rows": 18414,
+      "train_present_classes": 5,
+      "test_present_classes": 5,
+      "train_sec": 93.263,
+      "eval_sec": 7.964,
+      "accuracy": 0.9724,
+      "weighted_precision": 0.9724,
+      "weighted_recall": 0.9724,
+      "weighted_f1": 0.9724,
+      "baseline_accuracy": 0.9724,
+      "baseline_weighted_f1": 0.9724,
+      "train_class_distribution": {
+        "total_rows": 27544,
+        "present_classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missing_classes": [
+          5
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "category": "Good",
+            "count": 979,
+            "pct": 3.55
+          },
+          {
+            "label": 1,
+            "category": "Moderate",
+            "count": 9554,
+            "pct": 34.69
+          },
+          {
+            "label": 2,
+            "category": "Poor",
+            "count": 8612,
+            "pct": 31.27
+          },
+          {
+            "label": 3,
+            "category": "Unhealthy",
+            "count": 8393,
+            "pct": 30.47
+          },
+          {
+            "label": 4,
+            "category": "Severe",
+            "count": 6,
+            "pct": 0.02
+          },
+          {
+            "label": 5,
+            "category": "Hazardous",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "test_class_distribution": {
+        "total_rows": 18414,
+        "present_classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missing_classes": [
+          5
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "category": "Good",
+            "count": 698,
+            "pct": 3.79
+          },
+          {
+            "label": 1,
+            "category": "Moderate",
+            "count": 5205,
+            "pct": 28.27
+          },
+          {
+            "label": 2,
+            "category": "Poor",
+            "count": 6642,
+            "pct": 36.07
+          },
+          {
+            "label": 3,
+            "category": "Unhealthy",
+            "count": 5812,
+            "pct": 31.56
+          },
+          {
+            "label": 4,
+            "category": "Severe",
+            "count": 57,
+            "pct": 0.31
+          },
+          {
+            "label": 5,
+            "category": "Hazardous",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "per_class_metrics": [
+        {
+          "label": 0,
+          "category": "Good",
+          "support": 698,
+          "predicted_count": 701,
+          "present_in_test": true,
+          "precision": 0.97,
+          "recall": 0.9742,
+          "f1": 0.9721
+        },
+        {
+          "label": 1,
+          "category": "Moderate",
+          "support": 5205,
+          "predicted_count": 5203,
+          "present_in_test": true,
+          "precision": 0.9819,
+          "recall": 0.9816,
+          "f1": 0.9817
+        },
+        {
+          "label": 2,
+          "category": "Poor",
+          "support": 6642,
+          "predicted_count": 6638,
+          "present_in_test": true,
+          "precision": 0.9655,
+          "recall": 0.9649,
+          "f1": 0.9652
+        },
+        {
+          "label": 3,
+          "category": "Unhealthy",
+          "support": 5812,
+          "predicted_count": 5814,
+          "present_in_test": true,
+          "precision": 0.9725,
+          "recall": 0.9728,
+          "f1": 0.9726
+        },
+        {
+          "label": 4,
+          "category": "Severe",
+          "support": 57,
+          "predicted_count": 58,
+          "present_in_test": true,
+          "precision": 0.9138,
+          "recall": 0.9298,
+          "f1": 0.9217
+        },
+        {
+          "label": 5,
+          "category": "Hazardous",
+          "support": 0,
+          "predicted_count": 0,
+          "present_in_test": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "confusion_matrix": [
+        {
+          "actual_label": 0,
+          "actual_category": "Good",
+          "pred_0_Good": 680,
+          "pred_1_Moderate": 18,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 1,
+          "actual_category": "Moderate",
+          "pred_0_Good": 20,
+          "pred_1_Moderate": 5109,
+          "pred_2_Poor": 76,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 2,
+          "actual_category": "Poor",
+          "pred_0_Good": 1,
+          "pred_1_Moderate": 76,
+          "pred_2_Poor": 6409,
+          "pred_3_Unhealthy": 156,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 3,
+          "actual_category": "Unhealthy",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 153,
+          "pred_3_Unhealthy": 5654,
+          "pred_4_Severe": 5,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 4,
+          "actual_category": "Severe",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 4,
+          "pred_4_Severe": 53,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 5,
+          "actual_category": "Hazardous",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        }
+      ]
+    },
+    {
+      "split_label": "70/30",
+      "train_ratio": 0.7,
+      "test_ratio": 0.3,
+      "split_cutoff_epoch": 1742335200,
+      "split_cutoff_utc": "2025-03-18T22:00:00Z",
+      "train_rows": 32147,
+      "test_rows": 13811,
+      "train_present_classes": 5,
+      "test_present_classes": 5,
+      "train_sec": 93.046,
+      "eval_sec": 9.172,
+      "accuracy": 0.9729,
+      "weighted_precision": 0.9729,
+      "weighted_recall": 0.9729,
+      "weighted_f1": 0.9729,
+      "baseline_accuracy": 0.9729,
+      "baseline_weighted_f1": 0.9729,
+      "train_class_distribution": {
+        "total_rows": 32147,
+        "present_classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missing_classes": [
+          5
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "category": "Good",
+            "count": 1208,
+            "pct": 3.76
+          },
+          {
+            "label": 1,
+            "category": "Moderate",
+            "count": 11514,
+            "pct": 35.82
+          },
+          {
+            "label": 2,
+            "category": "Poor",
+            "count": 10496,
+            "pct": 32.65
+          },
+          {
+            "label": 3,
+            "category": "Unhealthy",
+            "count": 8923,
+            "pct": 27.76
+          },
+          {
+            "label": 4,
+            "category": "Severe",
+            "count": 6,
+            "pct": 0.02
+          },
+          {
+            "label": 5,
+            "category": "Hazardous",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "test_class_distribution": {
+        "total_rows": 13811,
+        "present_classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missing_classes": [
+          5
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "category": "Good",
+            "count": 469,
+            "pct": 3.4
+          },
+          {
+            "label": 1,
+            "category": "Moderate",
+            "count": 3245,
+            "pct": 23.5
+          },
+          {
+            "label": 2,
+            "category": "Poor",
+            "count": 4758,
+            "pct": 34.45
+          },
+          {
+            "label": 3,
+            "category": "Unhealthy",
+            "count": 5282,
+            "pct": 38.24
+          },
+          {
+            "label": 4,
+            "category": "Severe",
+            "count": 57,
+            "pct": 0.41
+          },
+          {
+            "label": 5,
+            "category": "Hazardous",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "per_class_metrics": [
+        {
+          "label": 0,
+          "category": "Good",
+          "support": 469,
+          "predicted_count": 468,
+          "present_in_test": true,
+          "precision": 0.9744,
+          "recall": 0.9723,
+          "f1": 0.9733
+        },
+        {
+          "label": 1,
+          "category": "Moderate",
+          "support": 3245,
+          "predicted_count": 3247,
+          "present_in_test": true,
+          "precision": 0.9821,
+          "recall": 0.9827,
+          "f1": 0.9824
+        },
+        {
+          "label": 2,
+          "category": "Poor",
+          "support": 4758,
+          "predicted_count": 4756,
+          "present_in_test": true,
+          "precision": 0.9645,
+          "recall": 0.9641,
+          "f1": 0.9643
+        },
+        {
+          "label": 3,
+          "category": "Unhealthy",
+          "support": 5282,
+          "predicted_count": 5282,
+          "present_in_test": true,
+          "precision": 0.9754,
+          "recall": 0.9754,
+          "f1": 0.9754
+        },
+        {
+          "label": 4,
+          "category": "Severe",
+          "support": 57,
+          "predicted_count": 58,
+          "present_in_test": true,
+          "precision": 0.9138,
+          "recall": 0.9298,
+          "f1": 0.9217
+        },
+        {
+          "label": 5,
+          "category": "Hazardous",
+          "support": 0,
+          "predicted_count": 0,
+          "present_in_test": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "confusion_matrix": [
+        {
+          "actual_label": 0,
+          "actual_category": "Good",
+          "pred_0_Good": 456,
+          "pred_1_Moderate": 13,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 1,
+          "actual_category": "Moderate",
+          "pred_0_Good": 12,
+          "pred_1_Moderate": 3189,
+          "pred_2_Poor": 44,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 2,
+          "actual_category": "Poor",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 45,
+          "pred_2_Poor": 4587,
+          "pred_3_Unhealthy": 126,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 3,
+          "actual_category": "Unhealthy",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 125,
+          "pred_3_Unhealthy": 5152,
+          "pred_4_Severe": 5,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 4,
+          "actual_category": "Severe",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 4,
+          "pred_4_Severe": 53,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 5,
+          "actual_category": "Hazardous",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        }
+      ]
+    },
+    {
+      "split_label": "80/20",
+      "train_ratio": 0.8,
+      "test_ratio": 0.2,
+      "split_cutoff_epoch": 1749074400,
+      "split_cutoff_utc": "2025-06-04T22:00:00Z",
+      "train_rows": 36735,
+      "test_rows": 9223,
+      "train_present_classes": 5,
+      "test_present_classes": 5,
+      "train_sec": 110.162,
+      "eval_sec": 7.148,
+      "accuracy": 0.9748,
+      "weighted_precision": 0.9748,
+      "weighted_recall": 0.9748,
+      "weighted_f1": 0.9748,
+      "baseline_accuracy": 0.9748,
+      "baseline_weighted_f1": 0.9748,
+      "train_class_distribution": {
+        "total_rows": 36735,
+        "present_classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missing_classes": [
+          5
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "category": "Good",
+            "count": 1436,
+            "pct": 3.91
+          },
+          {
+            "label": 1,
+            "category": "Moderate",
+            "count": 12740,
+            "pct": 34.68
+          },
+          {
+            "label": 2,
+            "category": "Poor",
+            "count": 12177,
+            "pct": 33.15
+          },
+          {
+            "label": 3,
+            "category": "Unhealthy",
+            "count": 10336,
+            "pct": 28.14
+          },
+          {
+            "label": 4,
+            "category": "Severe",
+            "count": 46,
+            "pct": 0.13
+          },
+          {
+            "label": 5,
+            "category": "Hazardous",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "test_class_distribution": {
+        "total_rows": 9223,
+        "present_classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missing_classes": [
+          5
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "category": "Good",
+            "count": 241,
+            "pct": 2.61
+          },
+          {
+            "label": 1,
+            "category": "Moderate",
+            "count": 2019,
+            "pct": 21.89
+          },
+          {
+            "label": 2,
+            "category": "Poor",
+            "count": 3077,
+            "pct": 33.36
+          },
+          {
+            "label": 3,
+            "category": "Unhealthy",
+            "count": 3869,
+            "pct": 41.95
+          },
+          {
+            "label": 4,
+            "category": "Severe",
+            "count": 17,
+            "pct": 0.18
+          },
+          {
+            "label": 5,
+            "category": "Hazardous",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "per_class_metrics": [
+        {
+          "label": 0,
+          "category": "Good",
+          "support": 241,
+          "predicted_count": 243,
+          "present_in_test": true,
+          "precision": 0.9671,
+          "recall": 0.9751,
+          "f1": 0.9711
+        },
+        {
+          "label": 1,
+          "category": "Moderate",
+          "support": 2019,
+          "predicted_count": 2017,
+          "present_in_test": true,
+          "precision": 0.9836,
+          "recall": 0.9827,
+          "f1": 0.9832
+        },
+        {
+          "label": 2,
+          "category": "Poor",
+          "support": 3077,
+          "predicted_count": 3075,
+          "present_in_test": true,
+          "precision": 0.9655,
+          "recall": 0.9649,
+          "f1": 0.9652
+        },
+        {
+          "label": 3,
+          "category": "Unhealthy",
+          "support": 3869,
+          "predicted_count": 3871,
+          "present_in_test": true,
+          "precision": 0.9786,
+          "recall": 0.9791,
+          "f1": 0.9788
+        },
+        {
+          "label": 4,
+          "category": "Severe",
+          "support": 17,
+          "predicted_count": 17,
+          "present_in_test": true,
+          "precision": 0.8824,
+          "recall": 0.8824,
+          "f1": 0.8824
+        },
+        {
+          "label": 5,
+          "category": "Hazardous",
+          "support": 0,
+          "predicted_count": 0,
+          "present_in_test": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "confusion_matrix": [
+        {
+          "actual_label": 0,
+          "actual_category": "Good",
+          "pred_0_Good": 235,
+          "pred_1_Moderate": 6,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 1,
+          "actual_category": "Moderate",
+          "pred_0_Good": 8,
+          "pred_1_Moderate": 1984,
+          "pred_2_Poor": 27,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 2,
+          "actual_category": "Poor",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 27,
+          "pred_2_Poor": 2969,
+          "pred_3_Unhealthy": 81,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 3,
+          "actual_category": "Unhealthy",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 79,
+          "pred_3_Unhealthy": 3788,
+          "pred_4_Severe": 2,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 4,
+          "actual_category": "Severe",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 2,
+          "pred_4_Severe": 15,
+          "pred_5_Hazardous": 0
+        },
+        {
+          "actual_label": 5,
+          "actual_category": "Hazardous",
+          "pred_0_Good": 0,
+          "pred_1_Moderate": 0,
+          "pred_2_Poor": 0,
+          "pred_3_Unhealthy": 0,
+          "pred_4_Severe": 0,
+          "pred_5_Hazardous": 0
+        }
+      ]
+    }
+  ]
+}

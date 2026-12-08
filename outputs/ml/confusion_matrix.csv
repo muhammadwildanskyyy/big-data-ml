@@ -1,0 +1,7 @@
+actual_label,actual_category,pred_0_Good,pred_1_Moderate,pred_2_Poor,pred_3_Unhealthy,pred_4_Severe,pred_5_Hazardous
+0,Good,235,6,0,0,0,0
+1,Moderate,8,1984,27,0,0,0
+2,Poor,0,27,2969,81,0,0
+3,Unhealthy,0,0,79,3788,2,0
+4,Severe,0,0,0,2,15,0
+5,Hazardous,0,0,0,0,0,0

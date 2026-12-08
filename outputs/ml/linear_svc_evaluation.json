@@ -1,0 +1,617 @@
+{
+  "problem_formulation": "Next-Hour 6-Class AQI Classification (t+1 from features <= t)",
+  "algorithm": "Spark MLlib OneVsRest(LinearSVC)",
+  "aqi_standard": "US EPA 2024 AQI (24h Rolling Average)",
+  "num_classes_configured": 6,
+  "class_mapping": {
+    "0": "Good",
+    "1": "Moderate",
+    "2": "Poor",
+    "3": "Unhealthy",
+    "4": "Severe",
+    "5": "Hazardous"
+  },
+  "split_method": "Chronological timestamp split (no temporal leakage)",
+  "split_cutoff_epoch": 1749074400,
+  "train_rows": 36735,
+  "test_rows": 9223,
+  "train_class_distribution": {
+    "total_rows": 36735,
+    "present_classes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "missing_classes": [
+      5
+    ],
+    "per_class": [
+      {
+        "label": 0,
+        "category": "Good",
+        "count": 1436,
+        "pct": 3.91
+      },
+      {
+        "label": 1,
+        "category": "Moderate",
+        "count": 12740,
+        "pct": 34.68
+      },
+      {
+        "label": 2,
+        "category": "Poor",
+        "count": 12177,
+        "pct": 33.15
+      },
+      {
+        "label": 3,
+        "category": "Unhealthy",
+        "count": 10336,
+        "pct": 28.14
+      },
+      {
+        "label": 4,
+        "category": "Severe",
+        "count": 46,
+        "pct": 0.13
+      },
+      {
+        "label": 5,
+        "category": "Hazardous",
+        "count": 0,
+        "pct": 0.0
+      }
+    ]
+  },
+  "test_class_distribution": {
+    "total_rows": 9223,
+    "present_classes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "missing_classes": [
+      5
+    ],
+    "per_class": [
+      {
+        "label": 0,
+        "category": "Good",
+        "count": 241,
+        "pct": 2.61
+      },
+      {
+        "label": 1,
+        "category": "Moderate",
+        "count": 2019,
+        "pct": 21.89
+      },
+      {
+        "label": 2,
+        "category": "Poor",
+        "count": 3077,
+        "pct": 33.36
+      },
+      {
+        "label": 3,
+        "category": "Unhealthy",
+        "count": 3869,
+        "pct": 41.95
+      },
+      {
+        "label": 4,
+        "category": "Severe",
+        "count": 17,
+        "pct": 0.18
+      },
+      {
+        "label": 5,
+        "category": "Hazardous",
+        "count": 0,
+        "pct": 0.0
+      }
+    ]
+  },
+  "feature_columns": [
+    "pm25_t",
+    "pm25_lag1",
+    "pm25_lag2",
+    "pm25_lag3",
+    "pm25_lag23",
+    "pm25_lag24",
+    "pm25_diff_1h",
+    "pm25_roll_mean_3h",
+    "pm25_roll_mean_6h",
+    "pm25_roll_mean_24h",
+    "pm25_roll_std_6h",
+    "pm25_24h_delta_est",
+    "pm25_24h_hinge_b0",
+    "pm25_24h_hinge_b1",
+    "pm25_24h_hinge_b2",
+    "pm25_24h_hinge_b3",
+    "pm25_24h_hinge_b4",
+    "pm25_24h_regime_0",
+    "pm25_24h_regime_1",
+    "pm25_24h_regime_2",
+    "pm25_24h_regime_3",
+    "pm25_24h_regime_4",
+    "pm25_24h_regime_5",
+    "pm10_24h_filled",
+    "has_pm10",
+    "target_hour_sin",
+    "target_hour_cos",
+    "target_dow_sin",
+    "target_dow_cos",
+    "target_month",
+    "target_is_weekend",
+    "latitude",
+    "longitude"
+  ],
+  "hyperparameters": {
+    "max_iter": 100,
+    "reg_param": 0.005,
+    "threshold": 0.0,
+    "standardization": false
+  },
+  "timing": {
+    "train_sec": 125.72,
+    "eval_sec": 10.719
+  },
+  "linear_svc_metrics": {
+    "total_test_rows": 9223,
+    "accuracy": 0.9748,
+    "weighted_precision": 0.9748,
+    "weighted_recall": 0.9748,
+    "f1": 0.9748,
+    "weighted_f1": 0.9748,
+    "per_class_metrics": [
+      {
+        "label": 0,
+        "category": "Good",
+        "support": 241,
+        "predicted_count": 243,
+        "present_in_test": true,
+        "precision": 0.9671,
+        "recall": 0.9751,
+        "f1": 0.9711
+      },
+      {
+        "label": 1,
+        "category": "Moderate",
+        "support": 2019,
+        "predicted_count": 2017,
+        "present_in_test": true,
+        "precision": 0.9836,
+        "recall": 0.9827,
+        "f1": 0.9832
+      },
+      {
+        "label": 2,
+        "category": "Poor",
+        "support": 3077,
+        "predicted_count": 3075,
+        "present_in_test": true,
+        "precision": 0.9655,
+        "recall": 0.9649,
+        "f1": 0.9652
+      },
+      {
+        "label": 3,
+        "category": "Unhealthy",
+        "support": 3869,
+        "predicted_count": 3871,
+        "present_in_test": true,
+        "precision": 0.9786,
+        "recall": 0.9791,
+        "f1": 0.9788
+      },
+      {
+        "label": 4,
+        "category": "Severe",
+        "support": 17,
+        "predicted_count": 17,
+        "present_in_test": true,
+        "precision": 0.8824,
+        "recall": 0.8824,
+        "f1": 0.8824
+      },
+      {
+        "label": 5,
+        "category": "Hazardous",
+        "support": 0,
+        "predicted_count": 0,
+        "present_in_test": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ],
+    "confusion_matrix": [
+      {
+        "actual_label": 0,
+        "actual_category": "Good",
+        "pred_0_Good": 235,
+        "pred_1_Moderate": 6,
+        "pred_2_Poor": 0,
+        "pred_3_Unhealthy": 0,
+        "pred_4_Severe": 0,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 1,
+        "actual_category": "Moderate",
+        "pred_0_Good": 8,
+        "pred_1_Moderate": 1984,
+        "pred_2_Poor": 27,
+        "pred_3_Unhealthy": 0,
+        "pred_4_Severe": 0,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 2,
+        "actual_category": "Poor",
+        "pred_0_Good": 0,
+        "pred_1_Moderate": 27,
+        "pred_2_Poor": 2969,
+        "pred_3_Unhealthy": 81,
+        "pred_4_Severe": 0,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 3,
+        "actual_category": "Unhealthy",
+        "pred_0_Good": 0,
+        "pred_1_Moderate": 0,
+        "pred_2_Poor": 79,
+        "pred_3_Unhealthy": 3788,
+        "pred_4_Severe": 2,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 4,
+        "actual_category": "Severe",
+        "pred_0_Good": 0,
+        "pred_1_Moderate": 0,
+        "pred_2_Poor": 0,
+        "pred_3_Unhealthy": 2,
+        "pred_4_Severe": 15,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 5,
+        "actual_category": "Hazardous",
+        "pred_0_Good": 0,
+        "pred_1_Moderate": 0,
+        "pred_2_Poor": 0,
+        "pred_3_Unhealthy": 0,
+        "pred_4_Severe": 0,
+        "pred_5_Hazardous": 0
+      }
+    ]
+  },
+  "persistence_baseline_metrics": {
+    "total_test_rows": 9223,
+    "accuracy": 0.9748,
+    "weighted_precision": 0.9748,
+    "weighted_recall": 0.9748,
+    "f1": 0.9748,
+    "weighted_f1": 0.9748,
+    "per_class_metrics": [
+      {
+        "label": 0,
+        "category": "Good",
+        "support": 241,
+        "predicted_count": 243,
+        "present_in_test": true,
+        "precision": 0.9671,
+        "recall": 0.9751,
+        "f1": 0.9711
+      },
+      {
+        "label": 1,
+        "category": "Moderate",
+        "support": 2019,
+        "predicted_count": 2017,
+        "present_in_test": true,
+        "precision": 0.9836,
+        "recall": 0.9827,
+        "f1": 0.9832
+      },
+      {
+        "label": 2,
+        "category": "Poor",
+        "support": 3077,
+        "predicted_count": 3075,
+        "present_in_test": true,
+        "precision": 0.9655,
+        "recall": 0.9649,
+        "f1": 0.9652
+      },
+      {
+        "label": 3,
+        "category": "Unhealthy",
+        "support": 3869,
+        "predicted_count": 3871,
+        "present_in_test": true,
+        "precision": 0.9786,
+        "recall": 0.9791,
+        "f1": 0.9788
+      },
+      {
+        "label": 4,
+        "category": "Severe",
+        "support": 17,
+        "predicted_count": 17,
+        "present_in_test": true,
+        "precision": 0.8824,
+        "recall": 0.8824,
+        "f1": 0.8824
+      },
+      {
+        "label": 5,
+        "category": "Hazardous",
+        "support": 0,
+        "predicted_count": 0,
+        "present_in_test": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ],
+    "confusion_matrix": [
+      {
+        "actual_label": 0,
+        "actual_category": "Good",
+        "pred_0_Good": 235,
+        "pred_1_Moderate": 6,
+        "pred_2_Poor": 0,
+        "pred_3_Unhealthy": 0,
+        "pred_4_Severe": 0,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 1,
+        "actual_category": "Moderate",
+        "pred_0_Good": 8,
+        "pred_1_Moderate": 1984,
+        "pred_2_Poor": 27,
+        "pred_3_Unhealthy": 0,
+        "pred_4_Severe": 0,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 2,
+        "actual_category": "Poor",
+        "pred_0_Good": 0,
+        "pred_1_Moderate": 27,
+        "pred_2_Poor": 2969,
+        "pred_3_Unhealthy": 81,
+        "pred_4_Severe": 0,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 3,
+        "actual_category": "Unhealthy",
+        "pred_0_Good": 0,
+        "pred_1_Moderate": 0,
+        "pred_2_Poor": 79,
+        "pred_3_Unhealthy": 3788,
+        "pred_4_Severe": 2,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 4,
+        "actual_category": "Severe",
+        "pred_0_Good": 0,
+        "pred_1_Moderate": 0,
+        "pred_2_Poor": 0,
+        "pred_3_Unhealthy": 2,
+        "pred_4_Severe": 15,
+        "pred_5_Hazardous": 0
+      },
+      {
+        "actual_label": 5,
+        "actual_category": "Hazardous",
+        "pred_0_Good": 0,
+        "pred_1_Moderate": 0,
+        "pred_2_Poor": 0,
+        "pred_3_Unhealthy": 0,
+        "pred_4_Severe": 0,
+        "pred_5_Hazardous": 0
+      }
+    ]
+  },
+  "model_intercepts_per_class": {
+    "0_Good": -1.2703,
+    "1_Moderate": -0.4289,
+    "2_Poor": -0.473,
+    "3_Unhealthy": -0.5175,
+    "4_Severe": -2.3109,
+    "5_Hazardous": null
+  },
+  "feature_coefficients_per_class": {
+    "0_Good": {
+      "pm25_t": -0.0183,
+      "pm25_lag1": -0.0131,
+      "pm25_lag2": -0.0045,
+      "pm25_lag3": -0.0222,
+      "pm25_lag23": 0.0005,
+      "pm25_lag24": -0.002,
+      "pm25_diff_1h": 0.0007,
+      "pm25_roll_mean_3h": -0.0181,
+      "pm25_roll_mean_6h": -0.0419,
+      "pm25_roll_mean_24h": -0.0839,
+      "pm25_roll_std_6h": 0.0119,
+      "pm25_24h_delta_est": -0.009,
+      "pm25_24h_hinge_b0": -0.0483,
+      "pm25_24h_hinge_b1": -0.0036,
+      "pm25_24h_hinge_b2": -0.0122,
+      "pm25_24h_hinge_b3": -0.0008,
+      "pm25_24h_hinge_b4": 0.0,
+      "pm25_24h_regime_0": 0.373,
+      "pm25_24h_regime_1": -0.0438,
+      "pm25_24h_regime_2": -0.0367,
+      "pm25_24h_regime_3": -0.0163,
+      "pm25_24h_regime_4": -0.0011,
+      "pm25_24h_regime_5": 0.0,
+      "pm10_24h_filled": -0.0168,
+      "has_pm10": 0.0034,
+      "target_hour_sin": -0.0028,
+      "target_hour_cos": -0.0006,
+      "target_dow_sin": -0.0004,
+      "target_dow_cos": -0.0025,
+      "target_month": -0.0013,
+      "target_is_weekend": 0.0021,
+      "latitude": 0.0005,
+      "longitude": -0.0006
+    },
+    "1_Moderate": {
+      "pm25_t": -0.0078,
+      "pm25_lag1": -0.0122,
+      "pm25_lag2": 0.0015,
+      "pm25_lag3": 0.009,
+      "pm25_lag23": 0.0198,
+      "pm25_lag24": 0.0043,
+      "pm25_diff_1h": -0.0055,
+      "pm25_roll_mean_3h": -0.0001,
+      "pm25_roll_mean_6h": -0.0178,
+      "pm25_roll_mean_24h": -0.0417,
+      "pm25_roll_std_6h": 0.0031,
+      "pm25_24h_delta_est": 0.0126,
+      "pm25_24h_hinge_b0": -0.054,
+      "pm25_24h_hinge_b1": -0.1943,
+      "pm25_24h_hinge_b2": -0.036,
+      "pm25_24h_hinge_b3": -0.0017,
+      "pm25_24h_hinge_b4": 0.0,
+      "pm25_24h_regime_0": -0.1627,
+      "pm25_24h_regime_1": 0.6114,
+      "pm25_24h_regime_2": -0.3299,
+      "pm25_24h_regime_3": -0.1806,
+      "pm25_24h_regime_4": -0.0016,
+      "pm25_24h_regime_5": 0.0,
+      "pm10_24h_filled": -0.0001,
+      "has_pm10": -0.0003,
+      "target_hour_sin": 0.0006,
+      "target_hour_cos": -0.0003,
+      "target_dow_sin": 0.0006,
+      "target_dow_cos": -0.0005,
+      "target_month": -0.0006,
+      "target_is_weekend": 0.0005,
+      "latitude": 0.0094,
+      "longitude": 0.0096
+    },
+    "2_Poor": {
+      "pm25_t": 0.002,
+      "pm25_lag1": 0.0019,
+      "pm25_lag2": 0.0019,
+      "pm25_lag3": 0.002,
+      "pm25_lag23": 0.0,
+      "pm25_lag24": -0.0003,
+      "pm25_diff_1h": 0.0001,
+      "pm25_roll_mean_3h": -0.0059,
+      "pm25_roll_mean_6h": -0.0011,
+      "pm25_roll_mean_24h": 0.0733,
+      "pm25_roll_std_6h": 0.0002,
+      "pm25_24h_delta_est": -0.0005,
+      "pm25_24h_hinge_b0": 0.0713,
+      "pm25_24h_hinge_b1": -0.1066,
+      "pm25_24h_hinge_b2": -0.2432,
+      "pm25_24h_hinge_b3": -0.0143,
+      "pm25_24h_hinge_b4": 0.0,
+      "pm25_24h_regime_0": -0.1298,
+      "pm25_24h_regime_1": -0.3231,
+      "pm25_24h_regime_2": 0.6207,
+      "pm25_24h_regime_3": -0.2984,
+      "pm25_24h_regime_4": -0.02,
+      "pm25_24h_regime_5": 0.0,
+      "pm10_24h_filled": 0.0028,
+      "has_pm10": -0.0025,
+      "target_hour_sin": 0.0001,
+      "target_hour_cos": -0.0,
+      "target_dow_sin": 0.0,
+      "target_dow_cos": 0.0,
+      "target_month": 0.0001,
+      "target_is_weekend": -0.0,
+      "latitude": -0.0013,
+      "longitude": -0.0007
+    },
+    "3_Unhealthy": {
+      "pm25_t": 0.0108,
+      "pm25_lag1": 0.0085,
+      "pm25_lag2": -0.0073,
+      "pm25_lag3": 0.0086,
+      "pm25_lag23": -0.0098,
+      "pm25_lag24": -0.0142,
+      "pm25_diff_1h": 0.0,
+      "pm25_roll_mean_3h": -0.0061,
+      "pm25_roll_mean_6h": 0.0018,
+      "pm25_roll_mean_24h": 0.1581,
+      "pm25_roll_std_6h": -0.003,
+      "pm25_24h_delta_est": 0.0313,
+      "pm25_24h_hinge_b0": 0.1589,
+      "pm25_24h_hinge_b1": 0.2198,
+      "pm25_24h_hinge_b2": 0.0152,
+      "pm25_24h_hinge_b3": -0.0435,
+      "pm25_24h_hinge_b4": 0.0,
+      "pm25_24h_regime_0": -0.0022,
+      "pm25_24h_regime_1": -0.1606,
+      "pm25_24h_regime_2": -0.3652,
+      "pm25_24h_regime_3": 0.5384,
+      "pm25_24h_regime_4": -0.0987,
+      "pm25_24h_regime_5": 0.0,
+      "pm10_24h_filled": 0.0065,
+      "has_pm10": -0.0062,
+      "target_hour_sin": -0.0015,
+      "target_hour_cos": 0.0048,
+      "target_dow_sin": -0.0017,
+      "target_dow_cos": -0.001,
+      "target_month": -0.001,
+      "target_is_weekend": 0.0006,
+      "latitude": -0.0231,
+      "longitude": -0.0174
+    },
+    "4_Severe": {
+      "pm25_t": -0.0067,
+      "pm25_lag1": 0.0093,
+      "pm25_lag2": 0.0069,
+      "pm25_lag3": 0.0329,
+      "pm25_lag23": -0.0439,
+      "pm25_lag24": -0.0307,
+      "pm25_diff_1h": -0.0236,
+      "pm25_roll_mean_3h": 0.015,
+      "pm25_roll_mean_6h": 0.0088,
+      "pm25_roll_mean_24h": 0.0363,
+      "pm25_roll_std_6h": -0.0288,
+      "pm25_24h_delta_est": 0.0395,
+      "pm25_24h_hinge_b0": 0.0364,
+      "pm25_24h_hinge_b1": 0.0485,
+      "pm25_24h_hinge_b2": 0.0643,
+      "pm25_24h_hinge_b3": 0.0423,
+      "pm25_24h_hinge_b4": 0.0,
+      "pm25_24h_regime_0": -0.0017,
+      "pm25_24h_regime_1": -0.0073,
+      "pm25_24h_regime_2": -0.0007,
+      "pm25_24h_regime_3": 0.0136,
+      "pm25_24h_regime_4": 0.0819,
+      "pm25_24h_regime_5": 0.0,
+      "pm10_24h_filled": 0.0034,
+      "has_pm10": -0.002,
+      "target_hour_sin": -0.0019,
+      "target_hour_cos": 0.0009,
+      "target_dow_sin": 0.022,
+      "target_dow_cos": 0.0033,
+      "target_month": -0.0012,
+      "target_is_weekend": -0.0024,
+      "latitude": -0.0038,
+      "longitude": 0.0011
+    },
+    "5_Hazardous": {}
+  },
+  "hdfs_ml_dataset_uri": "hdfs://namenode:8020/air_quality/processed/ml_features.parquet",
+  "hdfs_model_uri": "hdfs://namenode:8020/air_quality/models/linear_svc"
+}

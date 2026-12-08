@@ -1,0 +1,3 @@
+day_type,n_obs,mean_pm25,std_pm25,median_pm25,p95_pm25,pct_exceed_epa
+Weekday,41021,41.47,29.24,38.7,95.0,54.11
+Weekend,16840,41.31,29.81,37.5,97.9,52.92

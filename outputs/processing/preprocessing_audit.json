@@ -1,0 +1,135 @@
+{
+  "raw_rows": 101192,
+  "initial_schema": [
+    {
+      "name": "location_id",
+      "type": "bigint"
+    },
+    {
+      "name": "location_name",
+      "type": "string"
+    },
+    {
+      "name": "locality",
+      "type": "string"
+    },
+    {
+      "name": "country_iso",
+      "type": "string"
+    },
+    {
+      "name": "latitude",
+      "type": "double"
+    },
+    {
+      "name": "longitude",
+      "type": "double"
+    },
+    {
+      "name": "provider_name",
+      "type": "string"
+    },
+    {
+      "name": "license_name",
+      "type": "string"
+    },
+    {
+      "name": "sensor_id",
+      "type": "bigint"
+    },
+    {
+      "name": "parameter",
+      "type": "string"
+    },
+    {
+      "name": "unit",
+      "type": "string"
+    },
+    {
+      "name": "datetime_utc",
+      "type": "timestamp"
+    },
+    {
+      "name": "datetime_local",
+      "type": "string"
+    },
+    {
+      "name": "value",
+      "type": "double"
+    },
+    {
+      "name": "summary_min",
+      "type": "double"
+    },
+    {
+      "name": "summary_max",
+      "type": "double"
+    },
+    {
+      "name": "summary_sd",
+      "type": "double"
+    },
+    {
+      "name": "coverage_percent",
+      "type": "double"
+    }
+  ],
+  "null_counts_key_cols": {
+    "location_id": 0,
+    "sensor_id": 0,
+    "parameter": 0,
+    "datetime_utc": 0,
+    "value": 19349
+  },
+  "rows_after_null_filter": 81843,
+  "duplicates_removed": 0,
+  "rows_after_dedup": 81843,
+  "anomalies_removed": 0,
+  "anomalies_by_parameter": {},
+  "clean_long_rows": 81843,
+  "wide_rows_after_pivot": 57867,
+  "wide_non_null_per_pollutant": {
+    "pm25": 57861,
+    "pm10": 22537,
+    "no2": 0,
+    "so2": 0,
+    "o3": 1439,
+    "co": 0
+  },
+  "aqi_standard": "US EPA 2024 AQI (24h Rolling Average)",
+  "aqi_non_null_rows": 57864,
+  "aqi_category_distribution": [
+    {
+      "label": 0.0,
+      "aqi_category": "Good",
+      "count": 2969
+    },
+    {
+      "label": 1.0,
+      "aqi_category": "Moderate",
+      "count": 21242
+    },
+    {
+      "label": 2.0,
+      "aqi_category": "Poor",
+      "count": 17716
+    },
+    {
+      "label": 3.0,
+      "aqi_category": "Unhealthy",
+      "count": 15866
+    },
+    {
+      "label": 4.0,
+      "aqi_category": "Severe",
+      "count": 68
+    },
+    {
+      "label": 5.0,
+      "aqi_category": "Hazardous",
+      "count": 3
+    }
+  ],
+  "utc_offset_hours": 7,
+  "hdfs_processed_uri": "hdfs://namenode:8020/air_quality/processed/hourly_wide.parquet"
+}

@@ -64,10 +64,10 @@ ml: ## Latih dan evaluasi Spark MLlib LinearSVC (bebas data leakage)
 	$(SPARK_SUBMIT) /opt/app/src/ml/train_linear_svc.py
 
 split-exp: ## Jalankan eksperimen perbandingan data splitting (50/50, 60/40, 70/30, 80/20)
-	$(SPARK_SUBMIT) /opt/app/src/ml/split_experiment.py
+	docker exec spark-master python3 -m src.ml.split_experiment
 
 benchmark: ## Jalankan eksperimen skala dataset (25%, 50%, 100%)
-	$(SPARK_SUBMIT) /opt/app/src/benchmark/scale_experiment.py
+	docker exec spark-master python3 -m src.benchmark.scale_experiment
 
 nosql: ## Sinkronisasi ringkasan & prediksi ke MongoDB + verifikasi baca
 	$(SPARK_SUBMIT) /opt/app/src/nosql/mongo_sink.py

@@ -1,0 +1,4 @@
+scale_fraction,scale_label,raw_rows,clean_long_rows,wide_rows,ml_rows,train_rows,test_rows,train_present_classes,test_present_classes,hdfs_read_sec,preprocessing_sec,feature_eng_sec,ml_train_sec,ml_eval_sec,total_sec,accuracy,weighted_precision,weighted_recall,weighted_f1
+0.25,25%,25293,18870,11110,8852,7072,1780,4,4,10.906,29.825,3.958,60.061,4.826,111.719,0.9781,0.978,0.9781,0.9781
+0.5,50%,50595,38704,23390,18126,14488,3638,4,4,14.512,25.934,6.893,66.22,5.046,120.956,0.9758,0.9758,0.9758,0.9758
+1.0,100%,101192,81843,57867,45958,36735,9223,5,5,15.761,29.394,7.241,99.128,9.804,164.764,0.9748,0.9748,0.9748,0.9748

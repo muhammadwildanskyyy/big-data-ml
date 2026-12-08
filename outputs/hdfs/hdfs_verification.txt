@@ -1,0 +1,22 @@
+=== [1/4] Menunggu HDFS NameNode siap (port 8020 & keluar dari SafeMode) ===
+NameNode Operational (SafeMode OFF) & port 8020 siap.
+=== [2/4] Membuat struktur direktori HDFS ===
+Direktori HDFS siap: /air_quality/raw, /air_quality/processed, /air_quality/models
+=== [3/4] Mengunggah dataset mentah OpenAQ ke HDFS ===
+Upload selesai.
+=== [4/4] Verifikasi struktur & ukuran direktori HDFS ===
+--- WebHDFS LISTSTATUS /air_quality ---
+{"FileStatuses":{"FileStatus":[
+{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16389,"group":"supergroup","length":0,"modificationTime":1796742984535,"owner":"root","pathSuffix":"models","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"blockSize":0,"childrenNum":4,"fileId":16388,"group":"supergroup","length":0,"modificationTime":1796744550472,"owner":"root","pathSuffix":"processed","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16387,"group":"supergroup","length":0,"modificationTime":1796744590141,"owner":"root","pathSuffix":"raw","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"}
+]}}
+
+--- WebHDFS LISTSTATUS /air_quality/raw ---
+{"FileStatuses":{"FileStatus":[
+{"accessTime":1796744590141,"blockSize":134217728,"childrenNum":0,"fileId":16729,"group":"supergroup","length":2520,"modificationTime":1796744591293,"owner":"root","pathSuffix":"ingestion_metadata.json","permission":"644","replication":1,"storagePolicy":0,"type":"FILE"},
+{"accessTime":1796744581209,"blockSize":134217728,"childrenNum":0,"fileId":16728,"group":"supergroup","length":48454994,"modificationTime":1796744588745,"owner":"root","pathSuffix":"openaq_indonesia_hourly.jsonl","permission":"644","replication":1,"storagePolicy":0,"type":"FILE"}
+]}}
+
+--- WebHDFS GETCONTENTSUMMARY /air_quality/raw ---
+{"ContentSummary":{"directoryCount":1,"ecPolicy":"","fileCount":2,"length":48457514,"quota":-1,"snapshotDirectoryCount":0,"snapshotFileCount":0,"snapshotLength":0,"snapshotSpaceConsumed":0,"spaceConsumed":48457514,"spaceQuota":-1,"typeQuota":{}}}

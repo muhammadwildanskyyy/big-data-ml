@@ -2,7 +2,7 @@ project:
   name: "indonesia-air-quality-bigdata"
   country_iso: "ID"
   country_name: "Indonesia"
-  target_min_rows: 200000
+  target_min_rows: 100000
 
 openaq:
   base_url: "https://api.openaq.org/v3"

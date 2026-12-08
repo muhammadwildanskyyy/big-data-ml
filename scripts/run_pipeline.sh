@@ -27,11 +27,11 @@ ${SPARK_SUBMIT} /opt/app/src/analytics/exploratory.py
 echo ""
 echo "[TAHAP 5/6] Pelatihan & Evaluasi Spark MLlib LinearSVC + Eksperimen Split (Bebas Leakage)"
 ${SPARK_SUBMIT} /opt/app/src/ml/train_linear_svc.py
-${SPARK_SUBMIT} /opt/app/src/ml/split_experiment.py
+docker exec spark-master python3 -m src.ml.split_experiment
 
 echo ""
 echo "[TAHAP 6/6] Eksperimen Skala Data (25%, 50%, 100%) & Sinkronisasi MongoDB"
-${SPARK_SUBMIT} /opt/app/src/benchmark/scale_experiment.py
+docker exec spark-master python3 -m src.benchmark.scale_experiment
 ${SPARK_SUBMIT} /opt/app/src/nosql/mongo_sink.py
 
 echo ""

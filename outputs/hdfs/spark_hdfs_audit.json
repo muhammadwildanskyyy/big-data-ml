@@ -1,0 +1,95 @@
+{
+  "hdfs_uri": "hdfs://namenode:8020/air_quality/raw/openaq_indonesia_hourly.jsonl",
+  "row_count": 101192,
+  "distinct_locations": 7,
+  "min_datetime_utc": "2024-01-01 00:00:00",
+  "max_datetime_utc": "2026-10-31 23:00:00",
+  "parameters": [
+    {
+      "parameter": "pm25",
+      "rows": 67532
+    },
+    {
+      "parameter": "pm10",
+      "rows": 22543
+    },
+    {
+      "parameter": "o3",
+      "rows": 11117
+    }
+  ],
+  "schema": [
+    {
+      "name": "location_id",
+      "type": "bigint"
+    },
+    {
+      "name": "location_name",
+      "type": "string"
+    },
+    {
+      "name": "locality",
+      "type": "string"
+    },
+    {
+      "name": "country_iso",
+      "type": "string"
+    },
+    {
+      "name": "latitude",
+      "type": "double"
+    },
+    {
+      "name": "longitude",
+      "type": "double"
+    },
+    {
+      "name": "provider_name",
+      "type": "string"
+    },
+    {
+      "name": "license_name",
+      "type": "string"
+    },
+    {
+      "name": "sensor_id",
+      "type": "bigint"
+    },
+    {
+      "name": "parameter",
+      "type": "string"
+    },
+    {
+      "name": "unit",
+      "type": "string"
+    },
+    {
+      "name": "datetime_utc",
+      "type": "timestamp"
+    },
+    {
+      "name": "datetime_local",
+      "type": "string"
+    },
+    {
+      "name": "value",
+      "type": "double"
+    },
+    {
+      "name": "summary_min",
+      "type": "double"
+    },
+    {
+      "name": "summary_max",
+      "type": "double"
+    },
+    {
+      "name": "summary_sd",
+      "type": "double"
+    },
+    {
+      "name": "coverage_percent",
+      "type": "double"
+    }
+  ]
+}

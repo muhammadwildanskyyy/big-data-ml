@@ -1,0 +1,786 @@
+{
+  "thresholds": {
+    "primary_pollutant": "pm25",
+    "pm25_unhealthy": 35.4,
+    "standard_name": "US EPA Moderate-to-USG (PM2.5 > 35.4 ug/m3)",
+    "who_24h_guideline_pm25": 15.0,
+    "klhk_ispu_unhealthy_pm25": 55.4
+  },
+  "aqi_standard": "US EPA 2024 AQI (24h Rolling Average)",
+  "overall_summary": {
+    "total_pm25_hours": 57861,
+    "total_locations": 7,
+    "overall_mean_pm25": 41.42,
+    "overall_p95_pm25": 95.8,
+    "overall_mean_aqi": 112.1,
+    "overall_pct_exceed_epa": "53.76"
+  },
+  "aqi_category_distribution": [
+    {
+      "label": 0.0,
+      "aqi_category": "Good",
+      "aqi_range": "0-50",
+      "n_rows": 2969,
+      "pct_rows": 5.13,
+      "mean_aqi_score": 40.51,
+      "mean_pm25": 7.98
+    },
+    {
+      "label": 1.0,
+      "aqi_category": "Moderate",
+      "aqi_range": "51-100",
+      "n_rows": 21242,
+      "pct_rows": 36.71,
+      "mean_aqi_score": 73.27,
+      "mean_pm25": 21.76
+    },
+    {
+      "label": 2.0,
+      "aqi_category": "Poor",
+      "aqi_range": "101-150",
+      "n_rows": 17716,
+      "pct_rows": 30.62,
+      "mean_aqi_score": 126.42,
+      "mean_pm25": 46.53
+    },
+    {
+      "label": 3.0,
+      "aqi_category": "Unhealthy",
+      "aqi_range": "151-200",
+      "n_rows": 15866,
+      "pct_rows": 27.42,
+      "mean_aqi_score": 160.97,
+      "mean_pm25": 67.96
+    },
+    {
+      "label": 4.0,
+      "aqi_category": "Severe",
+      "aqi_range": "201-300",
+      "n_rows": 68,
+      "pct_rows": 0.12,
+      "mean_aqi_score": 209.31,
+      "mean_pm25": 93.32
+    },
+    {
+      "label": 5.0,
+      "aqi_category": "Hazardous",
+      "aqi_range": "301+",
+      "n_rows": 3,
+      "pct_rows": 0.01,
+      "mean_aqi_score": 500.0,
+      "mean_pm25": 676.33
+    }
+  ],
+  "location_profile": [
+    {
+      "location_id": 1563313,
+      "location_name": "Qoryah Darussalam",
+      "locality": "Asia/Jakarta",
+      "n_hours_pm25": 13799,
+      "mean_pm25": 58.41,
+      "std_pm25": 29.29,
+      "p50_pm25": 53.0,
+      "p95_pm25": 113.0,
+      "max_pm25": 290.0,
+      "mean_pm10": 66.74,
+      "mean_no2": null,
+      "mean_o3": null
+    },
+    {
+      "location_id": 1367443,
+      "location_name": "Depok",
+      "locality": "Asia/Jakarta",
+      "n_hours_pm25": 11983,
+      "mean_pm25": 52.49,
+      "std_pm25": 26.84,
+      "p50_pm25": 48.8,
+      "p95_pm25": 102.0,
+      "max_pm25": 280.0,
+      "mean_pm10": 63.67,
+      "mean_no2": null,
+      "mean_o3": null
+    },
+    {
+      "location_id": 2071976,
+      "location_name": "Krukut",
+      "locality": "Asia/Jakarta",
+      "n_hours_pm25": 4910,
+      "mean_pm25": 43.13,
+      "std_pm25": 19.14,
+      "p50_pm25": 43.2,
+      "p95_pm25": 76.4,
+      "max_pm25": 178.0,
+      "mean_pm10": 53.36,
+      "mean_no2": null,
+      "mean_o3": null
+    },
+    {
+      "location_id": 3037147,
+      "location_name": "Wedomartani",
+      "locality": "Asia/Jakarta",
+      "n_hours_pm25": 4021,
+      "mean_pm25": 40.69,
+      "std_pm25": 23.09,
+      "p50_pm25": 37.4,
+      "p95_pm25": 84.1,
+      "max_pm25": 183.0,
+      "mean_pm10": 45.82,
+      "mean_no2": null,
+      "mean_o3": null
+    },
+    {
+      "location_id": 1894639,
+      "location_name": "Jakarta",
+      "locality": "Asia/Jakarta",
+      "n_hours_pm25": 8345,
+      "mean_pm25": 39.51,
+      "std_pm25": 29.15,
+      "p50_pm25": 33.2,
+      "p95_pm25": 95.8,
+      "max_pm25": 300.0,
+      "mean_pm10": 62.28,
+      "mean_no2": null,
+      "mean_o3": null
+    },
+    {
+      "location_id": 8637,
+      "location_name": "Jakarta Central",
+      "locality": "N/A",
+      "n_hours_pm25": 1456,
+      "mean_pm25": 24.49,
+      "std_pm25": 39.64,
+      "p50_pm25": 18.0,
+      "p95_pm25": 58.0,
+      "max_pm25": 985.0,
+      "mean_pm10": null,
+      "mean_no2": null,
+      "mean_o3": 0.02
+    },
+    {
+      "location_id": 1894630,
+      "location_name": "Jakarta",
+      "locality": "Asia/Jakarta",
+      "n_hours_pm25": 13347,
+      "mean_pm25": 16.56,
+      "std_pm25": 12.49,
+      "p50_pm25": 12.7,
+      "p95_pm25": 40.4,
+      "max_pm25": 238.0,
+      "mean_pm10": 40.45,
+      "mean_no2": null,
+      "mean_o3": null
+    }
+  ],
+  "temporal_hourly": [
+    {
+      "hour": 0,
+      "n_obs": 2434,
+      "mean_pm25": 48.08,
+      "median_pm25": 43.2,
+      "p95_pm25": 110.0,
+      "pct_exceed_epa": "59.45"
+    },
+    {
+      "hour": 1,
+      "n_obs": 2471,
+      "mean_pm25": 46.9,
+      "median_pm25": 41.9,
+      "p95_pm25": 110.0,
+      "pct_exceed_epa": "57.95"
+    },
+    {
+      "hour": 2,
+      "n_obs": 2460,
+      "mean_pm25": 45.95,
+      "median_pm25": 41.8,
+      "p95_pm25": 108.0,
+      "pct_exceed_epa": "57.03"
+    },
+    {
+      "hour": 3,
+      "n_obs": 2480,
+      "mean_pm25": 44.91,
+      "median_pm25": 41.4,
+      "p95_pm25": 105.0,
+      "pct_exceed_epa": "57.14"
+    },
+    {
+      "hour": 4,
+      "n_obs": 2381,
+      "mean_pm25": 44.26,
+      "median_pm25": 41.6,
+      "p95_pm25": 106.0,
+      "pct_exceed_epa": "57.20"
+    },
+    {
+      "hour": 5,
+      "n_obs": 2386,
+      "mean_pm25": 44.49,
+      "median_pm25": 42.5,
+      "p95_pm25": 103.0,
+      "pct_exceed_epa": "59.05"
+    },
+    {
+      "hour": 6,
+      "n_obs": 2369,
+      "mean_pm25": 48.72,
+      "median_pm25": 46.5,
+      "p95_pm25": 109.0,
+      "pct_exceed_epa": "62.77"
+    },
+    {
+      "hour": 7,
+      "n_obs": 2366,
+      "mean_pm25": 49.04,
+      "median_pm25": 46.3,
+      "p95_pm25": 108.0,
+      "pct_exceed_epa": "62.76"
+    },
+    {
+      "hour": 8,
+      "n_obs": 2391,
+      "mean_pm25": 43.72,
+      "median_pm25": 42.4,
+      "p95_pm25": 92.5,
+      "pct_exceed_epa": "59.47"
+    },
+    {
+      "hour": 9,
+      "n_obs": 2398,
+      "mean_pm25": 38.86,
+      "median_pm25": 38.2,
+      "p95_pm25": 78.0,
+      "pct_exceed_epa": "53.88"
+    },
+    {
+      "hour": 10,
+      "n_obs": 2382,
+      "mean_pm25": 36.96,
+      "median_pm25": 36.3,
+      "p95_pm25": 74.2,
+      "pct_exceed_epa": "51.39"
+    },
+    {
+      "hour": 11,
+      "n_obs": 2422,
+      "mean_pm25": 34.79,
+      "median_pm25": 34.0,
+      "p95_pm25": 73.1,
+      "pct_exceed_epa": "47.98"
+    },
+    {
+      "hour": 12,
+      "n_obs": 2423,
+      "mean_pm25": 33.29,
+      "median_pm25": 31.7,
+      "p95_pm25": 71.3,
+      "pct_exceed_epa": "45.44"
+    },
+    {
+      "hour": 13,
+      "n_obs": 2410,
+      "mean_pm25": 32.46,
+      "median_pm25": 29.2,
+      "p95_pm25": 71.0,
+      "pct_exceed_epa": "42.70"
+    },
+    {
+      "hour": 14,
+      "n_obs": 2415,
+      "mean_pm25": 31.9,
+      "median_pm25": 27.9,
+      "p95_pm25": 72.8,
+      "pct_exceed_epa": "39.92"
+    },
+    {
+      "hour": 15,
+      "n_obs": 2393,
+      "mean_pm25": 31.98,
+      "median_pm25": 28.3,
+      "p95_pm25": 72.5,
+      "pct_exceed_epa": "39.99"
+    },
+    {
+      "hour": 16,
+      "n_obs": 2359,
+      "mean_pm25": 33.66,
+      "median_pm25": 30.9,
+      "p95_pm25": 73.4,
+      "pct_exceed_epa": "43.32"
+    },
+    {
+      "hour": 17,
+      "n_obs": 2394,
+      "mean_pm25": 36.43,
+      "median_pm25": 33.7,
+      "p95_pm25": 78.7,
+      "pct_exceed_epa": "47.41"
+    },
+    {
+      "hour": 18,
+      "n_obs": 2398,
+      "mean_pm25": 40.56,
+      "median_pm25": 38.0,
+      "p95_pm25": 87.6,
+      "pct_exceed_epa": "54.00"
+    },
+    {
+      "hour": 19,
+      "n_obs": 2450,
+      "mean_pm25": 41.36,
+      "median_pm25": 38.5,
+      "p95_pm25": 89.8,
+      "pct_exceed_epa": "54.61"
+    },
+    {
+      "hour": 20,
+      "n_obs": 2447,
+      "mean_pm25": 43.7,
+      "median_pm25": 40.1,
+      "p95_pm25": 98.3,
+      "pct_exceed_epa": "57.09"
+    },
+    {
+      "hour": 21,
+      "n_obs": 2407,
+      "mean_pm25": 46.1,
+      "median_pm25": 41.9,
+      "p95_pm25": 105.0,
+      "pct_exceed_epa": "58.70"
+    },
+    {
+      "hour": 22,
+      "n_obs": 2411,
+      "mean_pm25": 47.83,
+      "median_pm25": 43.0,
+      "p95_pm25": 108.0,
+      "pct_exceed_epa": "60.47"
+    },
+    {
+      "hour": 23,
+      "n_obs": 2414,
+      "mean_pm25": 47.9,
+      "median_pm25": 43.2,
+      "p95_pm25": 110.0,
+      "pct_exceed_epa": "60.36"
+    }
+  ],
+  "weekday_vs_weekend": [
+    {
+      "day_type": "Weekday",
+      "n_obs": 41021,
+      "mean_pm25": 41.47,
+      "std_pm25": 29.24,
+      "median_pm25": 38.7,
+      "p95_pm25": 95.0,
+      "pct_exceed_epa": "54.11"
+    },
+    {
+      "day_type": "Weekend",
+      "n_obs": 16840,
+      "mean_pm25": 41.31,
+      "std_pm25": 29.81,
+      "median_pm25": 37.5,
+      "p95_pm25": 97.9,
+      "pct_exceed_epa": "52.92"
+    }
+  ],
+  "exceedance_by_location": [
+    {
+      "location_id": 1563313,
+      "location_name": "Qoryah Darussalam",
+      "locality": "Asia/Jakarta",
+      "n_hours": 13799,
+      "pct_exceed_who_15": "96.11",
+      "pct_exceed_epa_35_4": "81.36",
+      "pct_exceed_klhk_55_4": "45.66"
+    },
+    {
+      "location_id": 1367443,
+      "location_name": "Depok",
+      "locality": "Asia/Jakarta",
+      "n_hours": 11983,
+      "pct_exceed_who_15": "94.75",
+      "pct_exceed_epa_35_4": "76.22",
+      "pct_exceed_klhk_55_4": "36.22"
+    },
+    {
+      "location_id": 2071976,
+      "location_name": "Krukut",
+      "locality": "Asia/Jakarta",
+      "n_hours": 4910,
+      "pct_exceed_who_15": "92.59",
+      "pct_exceed_epa_35_4": "67.68",
+      "pct_exceed_klhk_55_4": "20.59"
+    },
+    {
+      "location_id": 3037147,
+      "location_name": "Wedomartani",
+      "locality": "Asia/Jakarta",
+      "n_hours": 4021,
+      "pct_exceed_who_15": "91.45",
+      "pct_exceed_epa_35_4": "54.44",
+      "pct_exceed_klhk_55_4": "18.25"
+    },
+    {
+      "location_id": 1894639,
+      "location_name": "Jakarta",
+      "locality": "Asia/Jakarta",
+      "n_hours": 8345,
+      "pct_exceed_who_15": "76.11",
+      "pct_exceed_epa_35_4": "47.25",
+      "pct_exceed_klhk_55_4": "24.76"
+    },
+    {
+      "location_id": 8637,
+      "location_name": "Jakarta Central",
+      "locality": "N/A",
+      "n_hours": 1456,
+      "pct_exceed_who_15": "56.66",
+      "pct_exceed_epa_35_4": "22.46",
+      "pct_exceed_klhk_55_4": "5.77"
+    },
+    {
+      "location_id": 1894630,
+      "location_name": "Jakarta",
+      "locality": "Asia/Jakarta",
+      "n_hours": 13347,
+      "pct_exceed_who_15": "40.82",
+      "pct_exceed_epa_35_4": "7.24",
+      "pct_exceed_klhk_55_4": "1.45"
+    }
+  ],
+  "exceedance_by_month": [
+    {
+      "year_month": "2024-01",
+      "n_hours": 1709,
+      "mean_pm25": 31.14,
+      "pct_exceed_who_15": "70.51",
+      "pct_exceed_epa_35_4": "36.22",
+      "pct_exceed_klhk_55_4": "11.76"
+    },
+    {
+      "year_month": "2024-02",
+      "n_hours": 2506,
+      "mean_pm25": 33.04,
+      "pct_exceed_who_15": "72.23",
+      "pct_exceed_epa_35_4": "38.47",
+      "pct_exceed_klhk_55_4": "15.28"
+    },
+    {
+      "year_month": "2024-03",
+      "n_hours": 2281,
+      "mean_pm25": 33.44,
+      "pct_exceed_who_15": "72.07",
+      "pct_exceed_epa_35_4": "36.30",
+      "pct_exceed_klhk_55_4": "15.61"
+    },
+    {
+      "year_month": "2024-04",
+      "n_hours": 2523,
+      "mean_pm25": 38.43,
+      "pct_exceed_who_15": "73.25",
+      "pct_exceed_epa_35_4": "49.11",
+      "pct_exceed_klhk_55_4": "21.68"
+    },
+    {
+      "year_month": "2024-05",
+      "n_hours": 2775,
+      "mean_pm25": 51.98,
+      "pct_exceed_who_15": "82.02",
+      "pct_exceed_epa_35_4": "66.85",
+      "pct_exceed_klhk_55_4": "42.74"
+    },
+    {
+      "year_month": "2024-06",
+      "n_hours": 2793,
+      "mean_pm25": 48.13,
+      "pct_exceed_who_15": "84.14",
+      "pct_exceed_epa_35_4": "62.41",
+      "pct_exceed_klhk_55_4": "35.80"
+    },
+    {
+      "year_month": "2024-07",
+      "n_hours": 3081,
+      "mean_pm25": 51.58,
+      "pct_exceed_who_15": "89.35",
+      "pct_exceed_epa_35_4": "71.31",
+      "pct_exceed_klhk_55_4": "38.92"
+    },
+    {
+      "year_month": "2024-08",
+      "n_hours": 3137,
+      "mean_pm25": 52.51,
+      "pct_exceed_who_15": "94.29",
+      "pct_exceed_epa_35_4": "73.73",
+      "pct_exceed_klhk_55_4": "37.17"
+    },
+    {
+      "year_month": "2024-09",
+      "n_hours": 3299,
+      "mean_pm25": 46.72,
+      "pct_exceed_who_15": "91.91",
+      "pct_exceed_epa_35_4": "67.02",
+      "pct_exceed_klhk_55_4": "29.28"
+    },
+    {
+      "year_month": "2024-10",
+      "n_hours": 3599,
+      "mean_pm25": 44.38,
+      "pct_exceed_who_15": "88.36",
+      "pct_exceed_epa_35_4": "59.88",
+      "pct_exceed_klhk_55_4": "27.65"
+    },
+    {
+      "year_month": "2024-11",
+      "n_hours": 3443,
+      "mean_pm25": 43.43,
+      "pct_exceed_who_15": "77.78",
+      "pct_exceed_epa_35_4": "58.41",
+      "pct_exceed_klhk_55_4": "28.29"
+    },
+    {
+      "year_month": "2024-12",
+      "n_hours": 3537,
+      "mean_pm25": 28.18,
+      "pct_exceed_who_15": "61.44",
+      "pct_exceed_epa_35_4": "26.49",
+      "pct_exceed_klhk_55_4": "10.69"
+    },
+    {
+      "year_month": "2025-01",
+      "n_hours": 1822,
+      "mean_pm25": 25.9,
+      "pct_exceed_who_15": "59.50",
+      "pct_exceed_epa_35_4": "26.56",
+      "pct_exceed_klhk_55_4": "8.07"
+    },
+    {
+      "year_month": "2025-02",
+      "n_hours": 1884,
+      "mean_pm25": 36.06,
+      "pct_exceed_who_15": "75.85",
+      "pct_exceed_epa_35_4": "41.88",
+      "pct_exceed_klhk_55_4": "16.67"
+    },
+    {
+      "year_month": "2025-03",
+      "n_hours": 3149,
+      "mean_pm25": 32.41,
+      "pct_exceed_who_15": "67.61",
+      "pct_exceed_epa_35_4": "40.81",
+      "pct_exceed_klhk_55_4": "13.72"
+    },
+    {
+      "year_month": "2025-04",
+      "n_hours": 2211,
+      "mean_pm25": 37.33,
+      "pct_exceed_who_15": "72.23",
+      "pct_exceed_epa_35_4": "51.65",
+      "pct_exceed_klhk_55_4": "20.44"
+    },
+    {
+      "year_month": "2025-05",
+      "n_hours": 1902,
+      "mean_pm25": 49.23,
+      "pct_exceed_who_15": "84.91",
+      "pct_exceed_epa_35_4": "65.93",
+      "pct_exceed_klhk_55_4": "34.96"
+    },
+    {
+      "year_month": "2025-06",
+      "n_hours": 1814,
+      "mean_pm25": 58.21,
+      "pct_exceed_who_15": "86.44",
+      "pct_exceed_epa_35_4": "71.33",
+      "pct_exceed_klhk_55_4": "46.69"
+    },
+    {
+      "year_month": "2025-07",
+      "n_hours": 2072,
+      "mean_pm25": 47.1,
+      "pct_exceed_who_15": "84.99",
+      "pct_exceed_epa_35_4": "63.61",
+      "pct_exceed_klhk_55_4": "30.55"
+    },
+    {
+      "year_month": "2025-08",
+      "n_hours": 2141,
+      "mean_pm25": 42.85,
+      "pct_exceed_who_15": "80.99",
+      "pct_exceed_epa_35_4": "60.77",
+      "pct_exceed_klhk_55_4": "28.16"
+    },
+    {
+      "year_month": "2025-09",
+      "n_hours": 2024,
+      "mean_pm25": 43.67,
+      "pct_exceed_who_15": "77.57",
+      "pct_exceed_epa_35_4": "63.74",
+      "pct_exceed_klhk_55_4": "28.31"
+    },
+    {
+      "year_month": "2025-10",
+      "n_hours": 1183,
+      "mean_pm25": 51.56,
+      "pct_exceed_who_15": "94.59",
+      "pct_exceed_epa_35_4": "80.47",
+      "pct_exceed_klhk_55_4": "34.83"
+    },
+    {
+      "year_month": "2025-11",
+      "n_hours": 697,
+      "mean_pm25": 26.42,
+      "pct_exceed_who_15": "70.73",
+      "pct_exceed_epa_35_4": "27.55",
+      "pct_exceed_klhk_55_4": "5.60"
+    },
+    {
+      "year_month": "2025-12",
+      "n_hours": 487,
+      "mean_pm25": 32.15,
+      "pct_exceed_who_15": "77.00",
+      "pct_exceed_epa_35_4": "44.76",
+      "pct_exceed_klhk_55_4": "9.04"
+    },
+    {
+      "year_month": "2026-01",
+      "n_hours": 8,
+      "mean_pm25": 18.11,
+      "pct_exceed_who_15": "50.00",
+      "pct_exceed_epa_35_4": "12.50",
+      "pct_exceed_klhk_55_4": "0.00"
+    },
+    {
+      "year_month": "2026-02",
+      "n_hours": 19,
+      "mean_pm25": 19.54,
+      "pct_exceed_who_15": "47.37",
+      "pct_exceed_epa_35_4": "15.79",
+      "pct_exceed_klhk_55_4": "0.00"
+    },
+    {
+      "year_month": "2026-03",
+      "n_hours": 15,
+      "mean_pm25": 15.33,
+      "pct_exceed_who_15": "40.00",
+      "pct_exceed_epa_35_4": "0.00",
+      "pct_exceed_klhk_55_4": "0.00"
+    },
+    {
+      "year_month": "2026-04",
+      "n_hours": 20,
+      "mean_pm25": 11.1,
+      "pct_exceed_who_15": "15.00",
+      "pct_exceed_epa_35_4": "5.00",
+      "pct_exceed_klhk_55_4": "0.00"
+    },
+    {
+      "year_month": "2026-05",
+      "n_hours": 109,
+      "mean_pm25": 15.3,
+      "pct_exceed_who_15": "31.19",
+      "pct_exceed_epa_35_4": "3.67",
+      "pct_exceed_klhk_55_4": "1.84"
+    },
+    {
+      "year_month": "2026-06",
+      "n_hours": 372,
+      "mean_pm25": 16.75,
+      "pct_exceed_who_15": "42.20",
+      "pct_exceed_epa_35_4": "8.07",
+      "pct_exceed_klhk_55_4": "1.08"
+    },
+    {
+      "year_month": "2026-07",
+      "n_hours": 429,
+      "mean_pm25": 18.49,
+      "pct_exceed_who_15": "53.15",
+      "pct_exceed_epa_35_4": "6.53",
+      "pct_exceed_klhk_55_4": "0.23"
+    },
+    {
+      "year_month": "2026-08",
+      "n_hours": 434,
+      "mean_pm25": 26.57,
+      "pct_exceed_who_15": "60.83",
+      "pct_exceed_epa_35_4": "26.50",
+      "pct_exceed_klhk_55_4": "10.37"
+    },
+    {
+      "year_month": "2026-09",
+      "n_hours": 2,
+      "mean_pm25": 32.05,
+      "pct_exceed_who_15": "100.00",
+      "pct_exceed_epa_35_4": "0.00",
+      "pct_exceed_klhk_55_4": "0.00"
+    },
+    {
+      "year_month": "2026-10",
+      "n_hours": 377,
+      "mean_pm25": 57.5,
+      "pct_exceed_who_15": "97.61",
+      "pct_exceed_epa_35_4": "87.00",
+      "pct_exceed_klhk_55_4": "43.50"
+    },
+    {
+      "year_month": "2026-11",
+      "n_hours": 7,
+      "mean_pm25": 49.17,
+      "pct_exceed_who_15": "100.00",
+      "pct_exceed_epa_35_4": "100.00",
+      "pct_exceed_klhk_55_4": "28.57"
+    }
+  ],
+  "correlations": [
+    {
+      "pair_type": "pollutant_vs_pollutant",
+      "var_a": "pm25",
+      "var_b": "pm10",
+      "n_pairs": 22537,
+      "pearson_r": 0.9316
+    },
+    {
+      "pair_type": "pollutant_vs_pollutant",
+      "var_a": "pm25",
+      "var_b": "o3",
+      "n_pairs": 1433,
+      "pearson_r": 0.1389
+    },
+    {
+      "pair_type": "pm25_vs_context",
+      "var_a": "pm25",
+      "var_b": "hour",
+      "n_pairs": 57861,
+      "pearson_r": -0.0514
+    },
+    {
+      "pair_type": "pm25_vs_context",
+      "var_a": "pm25",
+      "var_b": "month",
+      "n_pairs": 57861,
+      "pearson_r": 0.0792
+    },
+    {
+      "pair_type": "pm25_vs_context",
+      "var_a": "pm25",
+      "var_b": "is_weekend",
+      "n_pairs": 57861,
+      "pearson_r": -0.0024
+    },
+    {
+      "pair_type": "pm25_vs_context",
+      "var_a": "pm25",
+      "var_b": "latitude",
+      "n_pairs": 57861,
+      "pearson_r": -0.4549
+    },
+    {
+      "pair_type": "pm25_vs_context",
+      "var_a": "pm25",
+      "var_b": "longitude",
+      "n_pairs": 57861,
+      "pearson_r": 0.4138
+    }
+  ]
+}

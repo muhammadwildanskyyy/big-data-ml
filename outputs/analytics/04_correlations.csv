@@ -1,0 +1,8 @@
+pair_type,var_a,var_b,n_pairs,pearson_r
+pollutant_vs_pollutant,pm25,pm10,22537,0.9316
+pollutant_vs_pollutant,pm25,o3,1433,0.1389
+pm25_vs_context,pm25,hour,57861,-0.0514
+pm25_vs_context,pm25,month,57861,0.0792
+pm25_vs_context,pm25,is_weekend,57861,-0.0024
+pm25_vs_context,pm25,latitude,57861,-0.4549
+pm25_vs_context,pm25,longitude,57861,0.4138

@@ -1,0 +1,146 @@
+{
+  "status": "verified",
+  "connector": "org.mongodb.spark:mongo-spark-connector_2.12:10.4.1",
+  "write": {
+    "database": "air_quality_db",
+    "written_counts": {
+      "model_predictions": 500,
+      "analytics_summary": 1,
+      "benchmark_results": 3
+    }
+  },
+  "read": {
+    "spark_connector_read_count": 500,
+    "pymongo_collection_counts": {
+      "analytics_summary": 1,
+      "model_predictions": 500,
+      "benchmark_results": 3
+    },
+    "sample_query_unhealthy_predictions": [
+      {
+        "actual_label": 2,
+        "aqi_category": "Poor",
+        "aqi_score": 121,
+        "current_aqi_category": "Poor",
+        "current_aqi_score": 117,
+        "feature_datetime_utc": "2026-10-31T22:00:00Z",
+        "label": 2.0,
+        "locality": "Asia/Jakarta",
+        "location_id": 1367443,
+        "location_name": "Depok",
+        "model": "OneVsRest(LinearSVC)",
+        "pm25_actual_next_hour": 67.7,
+        "pm25_current": 49.5,
+        "predicted_aqi_category": "Poor",
+        "predicted_label": 2,
+        "sumber": "Spark MLlib",
+        "target_datetime_utc": "2026-10-31T23:00:00Z"
+      },
+      {
+        "actual_label": 2,
+        "aqi_category": "Poor",
+        "aqi_score": 117,
+        "current_aqi_category": "Poor",
+        "current_aqi_score": 116,
+        "feature_datetime_utc": "2026-10-31T21:00:00Z",
+        "label": 2.0,
+        "locality": "Asia/Jakarta",
+        "location_id": 1367443,
+        "location_name": "Depok",
+        "model": "OneVsRest(LinearSVC)",
+        "pm25_actual_next_hour": 49.5,
+        "pm25_current": 39.3,
+        "predicted_aqi_category": "Poor",
+        "predicted_label": 2,
+        "sumber": "Spark MLlib",
+        "target_datetime_utc": "2026-10-31T22:00:00Z"
+      },
+      {
+        "actual_label": 2,
+        "aqi_category": "Poor",
+        "aqi_score": 116,
+        "current_aqi_category": "Poor",
+        "current_aqi_score": 116,
+        "feature_datetime_utc": "2026-10-31T20:00:00Z",
+        "label": 2.0,
+        "locality": "Asia/Jakarta",
+        "location_id": 1367443,
+        "location_name": "Depok",
+        "model": "OneVsRest(LinearSVC)",
+        "pm25_actual_next_hour": 39.3,
+        "pm25_current": 41.1,
+        "predicted_aqi_category": "Poor",
+        "predicted_label": 2,
+        "sumber": "Spark MLlib",
+        "target_datetime_utc": "2026-10-31T21:00:00Z"
+      }
+    ],
+    "analytics_summary_preview": {
+      "aqi_category_distribution": [
+        {
+          "aqi_category": "Good",
+          "aqi_range": "0-50",
+          "label": 0.0,
+          "mean_aqi_score": 40.51,
+          "mean_pm25": 7.98,
+          "n_rows": 2969,
+          "pct_rows": 5.13
+        },
+        {
+          "aqi_category": "Moderate",
+          "aqi_range": "51-100",
+          "label": 1.0,
+          "mean_aqi_score": 73.27,
+          "mean_pm25": 21.76,
+          "n_rows": 21242,
+          "pct_rows": 36.71
+        },
+        {
+          "aqi_category": "Poor",
+          "aqi_range": "101-150",
+          "label": 2.0,
+          "mean_aqi_score": 126.42,
+          "mean_pm25": 46.53,
+          "n_rows": 17716,
+          "pct_rows": 30.62
+        },
+        {
+          "aqi_category": "Unhealthy",
+          "aqi_range": "151-200",
+          "label": 3.0,
+          "mean_aqi_score": 160.97,
+          "mean_pm25": 67.96,
+          "n_rows": 15866,
+          "pct_rows": 27.42
+        },
+        {
+          "aqi_category": "Severe",
+          "aqi_range": "201-300",
+          "label": 4.0,
+          "mean_aqi_score": 209.31,
+          "mean_pm25": 93.32,
+          "n_rows": 68,
+          "pct_rows": 0.12
+        },
+        {
+          "aqi_category": "Hazardous",
+          "aqi_range": "301+",
+          "label": 5.0,
+          "mean_aqi_score": 500.0,
+          "mean_pm25": 676.33,
+          "n_rows": 3,
+          "pct_rows": 0.01
+        }
+      ],
+      "generated_at_utc": "2026-12-08T16:06:26Z",
+      "overall_summary": {
+        "overall_mean_aqi": 112.1,
+        "overall_mean_pm25": 41.42,
+        "overall_p95_pm25": 95.8,
+        "overall_pct_exceed_epa": "53.76",
+        "total_locations": 7,
+        "total_pm25_hours": 57861
+      }
+    }
+  }
+}

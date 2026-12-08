@@ -1,22 +1,24 @@
 from __future__ import annotations
 
+import argparse
+import json
+import subprocess
 import time
-from typing import Any
-
-from pyspark.sql import SparkSession
-from pyspark.sql import functions as F
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
 from src.common.config_loader import hdfs_uri, load_config, local_path, save_csv, save_json, setup_logger
-from src.common.spark_session import create_spark_session
-from src.ml.features import build_ml_dataset
-from src.ml.train_linear_svc import train_and_evaluate
-from src.processing.preprocess import preprocess_dataframe
-from src.storage.hdfs_manager import read_raw_from_hdfs
+
+if TYPE_CHECKING:
+    from pyspark.sql import SparkSession
 
 logger = setup_logger("benchmark.scale")
 
 
 def compute_scale_quantiles(spark: SparkSession, cfg: dict[str, Any]) -> list[tuple[float, float]]:
+    from pyspark.sql import functions as F
+    from src.storage.hdfs_manager import read_raw_from_hdfs
+
     fractions: list[float] = [float(f) for f in cfg["benchmark"]["fractions"]]
     full_epochs = read_raw_from_hdfs(spark, cfg).select(F.unix_timestamp("datetime_utc").alias("ts")).dropna()
     quantiles = full_epochs.approxQuantile("ts", fractions, 0.001)
@@ -29,6 +31,12 @@ def run_single_scale(
     frac: float,
     max_epoch: float,
 ) -> dict[str, Any]:
+    from pyspark.sql import functions as F
+    from src.ml.features import build_ml_dataset
+    from src.ml.train_linear_svc import train_and_evaluate
+    from src.processing.preprocess import preprocess_dataframe
+    from src.storage.hdfs_manager import read_raw_from_hdfs
+
     logger.info("=== Eksperimen Skala Data: %.0f%% ===", frac * 100)
     t_total_start = time.perf_counter()
 
@@ -120,24 +128,77 @@ def run_scale_benchmark(spark: SparkSession, cfg: dict[str, Any]) -> list[dict[s
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Scale Benchmark Experiment (25%, 50%, 100%)")
+    parser.add_argument("--quantiles-only", action="store_true", help="Hitung dan simpan batas epoch tiap skala.")
+    parser.add_argument("--fraction", type=float, default=None, help="Jalankan satu fraksi skala saja.")
+    parser.add_argument("--max-epoch", type=float, default=None, help="Batas max epoch untuk fraksi tersebut.")
+    args = parser.parse_args()
+
     cfg = load_config()
-    # Hitung batas kronologis terlebih dahulu, lalu isolasi tiap skala dalam SparkSession bersih
-    # agar memori executor, broadcast block, dan riwayat Spark UI tidak menumpuk (bebas OOM 137).
-    spark_q = create_spark_session(cfg, app_name="AirQualityScaleQuantiles")
-    try:
-        scale_pairs = compute_scale_quantiles(spark_q, cfg)
-    finally:
-        spark_q.stop()
+    out_dir = local_path(cfg, cfg["paths"]["local_outputs_dir"], "benchmark")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    quantiles_path = out_dir / "_scale_quantiles.json"
+
+    if args.quantiles_only:
+        from src.common.spark_session import create_spark_session
+
+        spark_q = create_spark_session(cfg, app_name="AirQualityScaleQuantiles")
+        try:
+            scale_pairs = compute_scale_quantiles(spark_q, cfg)
+        finally:
+            spark_q.stop()
+        save_json([[float(f), float(q)] for f, q in scale_pairs], quantiles_path)
+        return
+
+    if args.fraction is not None:
+        from src.common.spark_session import create_spark_session
+
+        if args.max_epoch is None:
+            raise ValueError("--max-epoch wajib diisi bersama --fraction")
+        pct = int(round(args.fraction * 100))
+        spark = create_spark_session(cfg, app_name=f"AirQualityScaleBenchmark_{pct}pct")
+        try:
+            row = run_single_scale(spark, cfg, args.fraction, args.max_epoch)
+        finally:
+            spark.stop()
+        save_json(row, out_dir / f"_scale_tmp_{pct}.json")
+        return
+
+    spark_master = cfg["runtime"]["spark_master_url"]
+    script_path = str(Path(__file__).resolve())
+    logger.info("=== Eksperimen Skala Data — Subprocess Terisolasi per Skala ===")
+
+    subprocess.run(
+        ["/opt/spark/bin/spark-submit", "--master", spark_master, "--driver-memory", "512m", script_path, "--quantiles-only"],
+        check=True,
+    )
+    with quantiles_path.open("r", encoding="utf-8") as f:
+        scale_pairs = json.load(f)
+    quantiles_path.unlink(missing_ok=True)
 
     results: list[dict[str, Any]] = []
     for frac, max_epoch in scale_pairs:
-        spark = create_spark_session(cfg, app_name=f"AirQualityScaleBenchmark_{int(frac * 100)}pct")
-        try:
-            results.append(run_single_scale(spark, cfg, frac, max_epoch))
-        finally:
-            spark.stop()
+        pct = int(round(float(frac) * 100))
+        subprocess.run(
+            [
+                "/opt/spark/bin/spark-submit",
+                "--master",
+                spark_master,
+                "--driver-memory",
+                "512m",
+                script_path,
+                "--fraction",
+                str(frac),
+                "--max-epoch",
+                str(max_epoch),
+            ],
+            check=True,
+        )
+        tmp_path = out_dir / f"_scale_tmp_{pct}.json"
+        with tmp_path.open("r", encoding="utf-8") as f:
+            results.append(json.load(f))
+        tmp_path.unlink(missing_ok=True)
 
-    out_dir = local_path(cfg, cfg["paths"]["local_outputs_dir"], "benchmark")
     save_json(results, out_dir / "scale_results.json")
     save_csv(results, out_dir / "scale_results.csv")
     logger.info("Hasil benchmark skala tersimpan di %s", out_dir)
